@@ -4,7 +4,7 @@ Yapay zeka ile ilgili gelişmelerin özetlendiği bir panel
 
 2026 yılı itibarıyla Türkiye'deki ve dünyadaki yapay zeka gelişmelerini, araştırma raporlarını, düzenleyici çerçeveleri, kamu/belediye projelerini ve sektörel vaka analizlerini tek bir arayüzde derleyen, otomatik güncellenen interaktif gösterge panelidir.
 
-**Canlı Gösterge Paneli:** [https://kullanici-adiniz.github.io/depo-adiniz/](https://gulnurs1.github.io/yapay-zeka-ozeti/)
+**Canlı Gösterge Paneli:** [https://gulnurs1.github.io/depo-adinizyapay-zeka-ozeti/](https://gulnurs1.github.io/yapay-zeka-ozeti/)
 
 ---
 
