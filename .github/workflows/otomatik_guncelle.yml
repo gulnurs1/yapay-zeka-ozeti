@@ -12,11 +12,12 @@ jobs:
   guncelle:
     runs-on: ubuntu-latest
     steps:
-      - name: Depoyu indir
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
+      - name: Depoyu SHA-256 ile indir
+        run: |
+          git init --object-format=sha256
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin main
+          git checkout -b main FETCH_HEAD
 
       - name: Python kur
         uses: actions/setup-python@v5
@@ -34,4 +35,4 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add .
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Otomatik icerik guncellemesi" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Otomatik icerik guncellemesi" && git push -u origin main)
