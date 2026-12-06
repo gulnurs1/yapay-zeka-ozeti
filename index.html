@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Türkiye ve Dünya Yapay Zeka Ekosistemi — Stratejik Karar Destek ve Etki Analizi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        navy: {
+                            800: '#162A4C',
+                            900: '#0F1E38',
+                            950: '#091326'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F4F7FB;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        #drawerContainer {
+            display: none;
+        }
+        #drawerContainer.is-open {
+            display: block;
+        }
+        .interactive-card {
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+            cursor: pointer;
+        }
+        .interactive-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px -6px rgba(15, 30, 56, 0.12);
+            border-color: #0D9488;
+        }
+        .fade-in {
+            animation: fadeIn 0.24s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .matrix-node {
+            cursor: pointer;
+            transition: transform 0.15s ease;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .matrix-node:hover {
+            transform: scale(1.22);
+        }
+        .donut-slice {
+            cursor: pointer;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+            transform-origin: 120px 120px;
+        }
+        .donut-slice:hover {
+            opacity: 0.88;
+            transform: scale(1.03);
+        }
+        #svgTooltip {
+            position: fixed;
+            z-index: 60;
+            pointer-events: none;
+            display: none;
+            background: #091326;
+            color: #F8FAFC;
+            border: 1px solid #14B8A6;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 12px;
+            max-width: 280px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+        }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #E2E8F0; }
+        ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 4px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-600 selection:text-white">
+
+    <!-- Yüzen SVG Tooltip -->
+    <div id="svgTooltip"></div>
+
+    <!-- Üst Kurumsal Header -->
+    <header class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 text-white border-b-4 border-teal-500 shadow-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3.5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-teal-400 to-cyan-600 flex items-center justify-center text-navy-950 font-extrabold text-base sm:text-lg shadow shrink-0">
+                        YZ'26
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white leading-snug">
+                            2026 Yapay Zeka Ekosistemi: Stratejik Karar Destek ve Etki Analizi
+                        </h1>
+                        <p class="text-[11px] sm:text-xs text-slate-300">
+                            Açık Kaynaklardan Otomatik Güncellenen Türkiye &amp; Dünya Yapay Zeka Etki Rehberi
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 self-start lg:self-center bg-white/10 border border-white/15 px-3 py-1.5 rounded-xl text-[11px] sm:text-xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="lastUpdatedBadge" class="text-slate-200 font-medium">Canlı Akış Aktif • <strong class="text-teal-300">Tüm Kart &amp; Grafikler Tıklanabilir</strong></span>
+                </div>
+            </div>
+
+            <nav class="mt-3.5 pt-3 border-t border-white/10 flex flex-wrap items-center gap-1.5" id="tabBar" aria-label="Ana Bölümler">
+            </nav>
+        </div>
+    </header>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8" id="mainViewport">
+    </main>
+
+    <!-- Yandan Açılan Kayar Detay Paneli -->
+    <div id="drawerContainer" class="fixed inset-0 z-50 overflow-hidden" role="dialog" aria-modal="true">
+        <div id="detailDrawerBackdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs cursor-pointer"></div>
+
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10 pointer-events-none">
+            <div id="detailDrawerPanel" class="pointer-events-auto w-screen sm:w-[78vw] lg:w-[55vw] xl:w-[48vw] bg-white shadow-2xl border-l border-slate-200 flex flex-col h-full">
+                <div class="px-5 py-4 sm:px-7 sm:py-5 bg-navy-950 text-white flex items-start justify-between gap-4 border-b border-slate-800 shrink-0">
+                    <div>
+                        <span id="drawerBadge" class="inline-block px-2.5 py-0.5 rounded-md bg-teal-500/20 border border-teal-400/40 text-teal-300 text-[11px] font-bold uppercase tracking-wider">
+                            Detay Analizi
+                        </span>
+                        <h2 id="drawerTitle" class="text-base sm:text-xl font-extrabold text-white mt-1.5 leading-snug">
+                            Başlık
+                        </h2>
+                        <p id="drawerSubtitle" class="text-xs text-slate-300 mt-0.5"></p>
+                    </div>
+                    <button type="button" id="drawerCloseTopBtn" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white transition-colors shrink-0 cursor-pointer" aria-label="Paneli Kapat">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <div id="drawerBody" class="flex-1 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6 space-y-5 text-sm text-slate-700 leading-relaxed">
+                </div>
+
+                <div class="px-5 py-3.5 sm:px-7 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 shrink-0">
+                    <span id="drawerSource">Kaynak: 2026 Kurumsal &amp; Açık Kaynak Derleme</span>
+                    <button type="button" id="drawerCloseBottomBtn" class="px-4 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-semibold transition-colors cursor-pointer">
+                        Kapat
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kurumsal Alt Bilgi -->
+    <footer class="bg-navy-950 text-slate-400 py-6 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-sm bg-teal-500"></span>
+                <span class="font-semibold text-slate-200">2026 Yapay Zeka Ekosistemi Stratejik Karar Destek Platformu</span>
+            </div>
+            <p class="text-center sm:text-right">
+                Açık kaynaklardan gece otomatik güncellenir • Detaylar için kartlara ve grafiklere tıklayınız.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        let currentTab = 0;
+        let showOtherVerticals = false;
+        let academicViewMode = 'program';
+
+        const icons = {
+            dashboard: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>',
+            chart: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>',
+            calendar: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+            pie: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>',
+            landmark: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l9 5H3l9-5z"/></svg>',
+            building: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M8 10h.01M16 10h.01M8 14h.01M16 14h.01"/></svg>',
+            globe: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+            compass: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+            arrowRight: '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>'
+        };
+
+        const tabs = [
+            { id: 0, label: "0. Genel Bakış", icon: "dashboard" },
+            { id: 1, label: "1. Raporlar & Trendler", icon: "chart" },
+            { id: 2, label: "2. Etkinlik & Çalıştay Sonuçları", icon: "calendar" },
+            { id: 3, label: "3. Ekosistem & TTGV", icon: "pie" },
+            { id: 4, label: "4. Kamu, TBMM, Belediyeler & Eğitim", icon: "landmark" },
+            { id: 5, label: "5. Sektörel İyi Uygulamalar", icon: "building" },
+            { id: 6, label: "6. Küresel Teknoloji & Modeller", icon: "globe" },
+            { id: 7, label: "7. Strateji, Etik & Makaleler", icon: "compass" }
+        ];
+
+        const dashboardData = {
+            glossary: [
+                { term: "Agentic AI (Otonom Ajan)", plain: "Sadece soruya cevap veren değil; kendi başına plan yapıp e-posta atan, dosya düzenleyen ve işi baştan sona tamamlayan 'dijital çalışan' yazılımıdır." },
+                { term: "ROI (Yatırım Geri Dönüşü)", plain: "Bir yapay zeka projesine harcanan paranın, şirkete ne kadar tasarruf veya ek gelir olarak geri döndüğünü ölçen kârlılık hesabıdır." },
+                { term: "RAG (Kurum İçi Bilgi Tabanı)", plain: "Yapay zekanın internetten uydurma bilgi vermek yerine, yalnızca sizin şirketinizin yüklediği resmi PDF, sözleşme ve yönetmeliklere bakarak cevap üretmesidir." },
+                { term: "Compute (İşlem Gücü)", plain: "Yapay zeka modellerinin çalışması için gereken yüksek kapasiteli ekran kartları (GPU), veri merkezleri ve elektrik enerjisi altyapısıdır." },
+                { term: "Dijital İkiz (Digital Twin)", plain: "Bir fabrikanın, tarlanın veya şehrin gerçek zamanlı sensör verileriyle bilgisayarda oluşturulan canlı sanal kopyasıdır." }
+            ],
+
+            ecosystem: {
+                growthPoints: [
+                    { label: "Ocak 2026", value: 457, delta: "+40" },
+                    { label: "Nisan 2026", value: 482, delta: "+25" },
+                    { label: "Ekim 2026", value: 504, delta: "+43" }
+                ],
+                mainVerticals: [
+                    { label: "Agentic AI & Otonom Sistemler", count: 10, color: "#0D9488", desc: "Süreçleri kendi başına yöneten otonom ajanlar ve robotik yazılımlar." },
+                    { label: "Diyalogsal YZ & Müşteri Deneyimi", count: 5, color: "#0284C7", desc: "Gelişmiş sesli asistanlar ve akıllı çağrı merkezi çözümleri." },
+                    { label: "LegalTech & Uyum Teknolojileri", count: 5, color: "#4F46E5", desc: "KVKK, sözleşme analizi ve hukuki uyum yazılımları." },
+                    { label: "HR Tech & İK Teknolojileri", count: 4, color: "#9333EA", desc: "Otonom bordro, mülakat analizi ve yetenek yönetimi." },
+                    { label: "Veri Analitiği & İş Zekası", count: 4, color: "#C026D3", desc: "Kurum içi RAG bilgi tabanları ve büyük veri işleme." },
+                    { label: "Diğer Dikeyler (15 Girişim)", count: 15, color: "#64748B", isOther: true, desc: "FinTech, Tarım, Sağlık, Enerji ve Üretim alanındaki 15 yeni girişim." }
+                ],
+                otherSubVerticals: [
+                    { label: "FinTech & InsurTech", count: 4, color: "#059669", detail: "Yapay zeka tabanlı sahtecilik tespiti, risk skorlama ve sigorta otomasyonu." },
+                    { label: "Tarım & Gıda Teknolojileri", count: 3, color: "#16A34A", detail: "İnsansız tarım, uydu destekli ürün tahmini ve akıllı sulama." },
+                    { label: "Sağlık & Biyoteknoloji", count: 3, color: "#2563EB", detail: "Tıbbi görüntü analizi, erken teşhis ve hastane süreç yönetimi." },
+                    { label: "Enerji & Sürdürülebilirlik", count: 3, color: "#D97706", detail: "Akıllı şebeke yönetimi ve fabrika enerji optimizasyonu." },
+                    { label: "Üretim & Sanayi Robotik", count: 2, color: "#DC2626", detail: "Kestirimci bakım ve hat kalite kontrol görüntü sistemleri." }
+                ],
+                ttgvHighlights: [
+                    {
+                        subtitle: "TTGV Günü (14 Ekim 2026)",
+                        title: "Derin Teknoloji Girişimleri İçin 'İlk Müşteri' Modeli",
+                        desc: "Yerli teknoloji girişimlerinin pazar engellerini aşması için TTGV kamu ve büyük sanayi kuruluşları nezdinde güvenilir referans ve ilk müşteri olma mekanizmasını başlattı."
+                    },
+                    {
+                        subtitle: "2026 Sonbahar Çağrısı",
+                        title: "Bütçe Sınırı Olmayan Güdümlü Proje Programı",
+                        desc: "Tarımsal otomasyon (insansız çiftlik demonstrasyonu) ve enerji/sanayide dijital ikiz uygulamalarına yönelik bütçe sınırsız destek programı açıldı."
+                    }
+                ]
+            },
+
+            publicPolicies: [
+                {
+                    tag: "Ulusal Strateji",
+                    title: "2026–2030 Türkiye Yapay Zeka Eylem Planı",
+                    actor: "Sanayi ve Teknoloji Bakanlığı & Dijital Dönüşüm Ofisi",
+                    summary: "81 ilde okuryazarlık seferberliği, 1 GW yeşil veri merkezi yatırımı ve TDT ile ortak Türkçe büyük dil modeli hedefleri.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Eylem planı ile Türkiye'nin yapay zeka altyapısında dışa bağımlılığının azaltılması, yerli çip/donanım yatırımlarının (HIT-30) teşvik edilmesi ve kamuda etik yapay zeka standartlarının kurulması hedeflenmektedir.</p>`
+                },
+                {
+                    tag: "Veri & Gizlilik",
+                    title: "KVKK Üretken Yapay Zeka ve Veri Güvenliği Rehberi",
+                    actor: "Kişisel Verileri Koruma Kurumu (KVKK)",
+                    summary: "Şirketlerin yapay zeka modellerini eğitirken kişisel verileri anonimleştirme ve rıza alma yükümlülüklerine dair güncel ilke kararları.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Şirketlerin müşteri verilerini doğrudan yabancı bulut modellerine göndermesini kısıtlayan ve yerli/kurum içi şifrelenmiş modellerin (RAG) kullanımını teşvik eden düzenlemeler yayımlandı.</p>`
+                },
+                {
+                    tag: "Yargı & Teşkilat",
+                    title: "Yargı Teşkilatı, İhtisas Mahkemeleri ve 13. Yargı Paketi",
+                    actor: "Adalet Bakanlığı & HSK",
+                    summary: "Türkiye'de müstakil YZ İhtisas Mahkemesi bulunmuyor; HSK'nın Ocak 2026 kararıyla bilişim suçlarında uzmanlaşma kaldırılarak genel tevziye açıldı.",
+                    detailHtml: `
+                        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-2">
+                            <div class="font-extrabold text-sm">Yapay Zeka Mahkemesi Var mı? Zarar Davaları Nerede Görülüyor?</div>
+                            <p>Türkiye'de doğrudan <strong>"Yapay Zeka İhtisas Mahkemesi"</strong> adıyla kurulmuş özel bir mahkeme bulunmamaktadır. 15-16 Ocak 2026 HSK kararıyla bilişim suçları mahkemelerindeki uzmanlaşma şartı kaldırılarak bu dosyalar genel asliye cezalara (genel tevzi) dağıtılmıştır.</p>
+                            <p><strong>İstatistikler Neden Görünmüyor?:</strong> UYAP sisteminde "Yapay Zeka" ayrı bir suç kodu olarak yer almadığı için deepfake dolandırıcılığı, ses/görüntü taklidi ve telif uyuşmazlıkları klasik <em>bilişim suçları</em> veya <em>nitelikli dolandırıcılık</em> istatistiklerinin içinde kalmaktadır.</p>
+                            <p><strong>13. Yargı Paketi (Kasım 2026):</strong> Deepfake içeriklere filigran/etiket zorunluluğu getirilmesi ve yasal yaptırımların sertleştirilmesi bu paketle Meclis gündemindedir.</p>
+                        </div>
+                    `
+                }
+            ],
+
+            quarters: [
+                {
+                    q: "Ç1 2026 (Ocak – Mart)",
+                    title: "Denemeden Gerçek Kârlılığa (ROI) Geçiş ve TBMM Raporu",
+                    summary: "Şirketler 'yapay zekamız olsun' dönemini kapatıp somut tasarruf şartı getirdi; TBMM Yapay Zeka Komisyonu 900 sayfalık raporunu tamamladı.",
+                    badge: "1. Çeyrek Etki Analizi",
+                    source: "TRAI 2026 Trend Raporu & TBMM Komisyon Kayıtları",
+                    detailHtml: `
+                        <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 text-teal-950 text-xs space-y-1">
+                            <div class="font-extrabold">Basitçe Ne Anlama Geliyor?</div>
+                            <p>2025'te şirketler yapay zekayı sadece merak edip deniyordu. 2026'nın ilk üç ayında yöneticiler şunu sormaya başladı: <em>"Bu yazılım bize kaç saat zaman veya kaç lira para kazandırdı?"</em></p>
+                        </div>
+                        <h4 class="font-bold text-navy-950 text-base">Somut Sonuçlar ve Gelişmeler</h4>
+                        <ul class="list-disc pl-5 space-y-2 text-xs sm:text-sm">
+                            <li><strong>Ekosistem Büyümesi:</strong> TRAI Girişim Haritası Ocak güncellemesiyle 40 yeni girişim eklenerek 457 yerli AI girişimine ulaşıldı.</li>
+                            <li><strong>TBMM 260 Sıra Sayılı Rapor (Mart 2026):</strong> Meclis Araştırma Komisyonu 900 sayfalık kapsamlı raporunu ve 100 somut politika önerisini yayımladı.</li>
+                            <li><strong>Uzayda Otonomi:</strong> NASA'nın Mars'taki Perseverance aracı, Dünya'dan komut beklemeden kendi yolunu yapay zeka ile çizmeye başladı.</li>
+                        </ul>
+                    `
+                },
+                {
+                    q: "Ç2 2026 (Nisan – Haziran)",
+                    title: "Ulusal Altyapı Hamlesi ve Eylem Planı",
+                    summary: "2026–2030 Türkiye Yapay Zeka Eylem Planı (1 GW veri merkezi, $10 Mlr yatırım) ilan edildi; yerli girişim sayısı 482'ye çıktı.",
+                    badge: "2. Çeyrek Etki Analizi",
+                    source: "Sanayi ve Teknoloji Bakanlığı & Stanford AI Index",
+                    detailHtml: `
+                        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-blue-950 text-xs space-y-1">
+                            <div class="font-extrabold">Basitçe Ne Anlama Geliyor?</div>
+                            <p>Yapay zeka sadece bir bilgisayar programı değildir; dev veri merkezleri ve yüksek elektrik enerjisi ister. Devlet, Türkiye'yi bölgesel bir veri üssü yapmak için 4 yıllık büyük yatırım planını açıkladı.</p>
+                        </div>
+                        <h4 class="font-bold text-navy-950 text-base">Somut Sonuçlar ve Gelişmeler</h4>
+                        <ul class="list-disc pl-5 space-y-2 text-xs sm:text-sm">
+                            <li><strong>2026–2030 Ulusal Eylem Planı:</strong> 13 Haziran'da açıklanan planla 81 ilde okuryazarlık seferberliği ve Türk Devletleri Teşkilatı (TDT) ile ortak Türkçe büyük dil modeli hedefleri resmileşti.</li>
+                            <li><strong>Stanford AI Index 2026:</strong> Küresel rapor, yapay zeka yetenekleri hızla artarken güvenlik denetimlerinin geride kaldığını ortaya koydu.</li>
+                            <li><strong>TBMM Sosyal Uyum Teklifi:</strong> Yapay zeka nedeniyle işini kaybetme riski olan çalışanlar için "Sosyal Dönüşüm Uyum Fonu" kanun teklifi Meclis'e sunuldu.</li>
+                        </ul>
+                    `
+                },
+                {
+                    q: "Ç3 2026 (Temmuz – Eylül)",
+                    title: "Güvenlik Karnesi ve Meslek Liselerinden Üniversiteye Eğitim Atılımı",
+                    summary: "Küresel şirketler güvenlik testinde C+'da kaldı; YKS'de 132 yükseköğretim programı öğrenci alırken MEB Meslek Liselerinde Yapay Zeka Alanı yaygınlaştı.",
+                    badge: "3. Çeyrek Etki Analizi",
+                    source: "Future of Life Institute, YÖK & MEB",
+                    detailHtml: `
+                        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs space-y-1">
+                            <div class="font-extrabold">Basitçe Ne Anlama Geliyor?</div>
+                            <p>Dünyadaki en büyük yapay zeka şirketlerinin bile güvenlik önlemleri henüz "orta" seviyede. Türkiye ise bu alanda nitelikli insan yetiştirmek için meslek liselerinden üniversitelere kadar yeni bölümler açtı.</p>
+                        </div>
+                        <h4 class="font-bold text-navy-950 text-base">Somut Sonuçlar ve Gelişmeler</h4>
+                        <ul class="list-disc pl-5 space-y-2 text-xs sm:text-sm">
+                            <li><strong>Küresel İşbirliği:</strong> 29 ülkenin imzasıyla sınır aşan yapay zeka standartları için Dünya Yapay Zeka İşbirliği Örgütü kuruldu.</li>
+                            <li><strong>Eğitimde Genişleme:</strong> Üniversitelerde 71 lisans ve 61 ön lisans programına ek olarak MEB Mesleki ve Teknik Anadolu Liselerinde <em>Yapay Zeka Alanı</em> dalları devreye girdi.</li>
+                        </ul>
+                    `
+                },
+                {
+                    q: "Ç4 2026 (Ekim – Kasım)",
+                    title: "504 Startup Eşiği, TTGV Derin Teknoloji Çağrısı ve 9. Zirve",
+                    summary: "Yerli startup sayısı 504'e ulaştı; TTGV 'İlk Müşteri' ve tarım/enerji dijital ikiz çağrısını açtı; 9. Zirve 'Ajanlar Aramızda' temasıyla toplandı.",
+                    badge: "4. Çeyrek Etki Analizi",
+                    source: "9. Türkiye Yapay Zeka Zirvesi & TTGV Günü 2026",
+                    detailHtml: `
+                        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs space-y-1">
+                            <div class="font-extrabold">Basitçe Ne Anlama Geliyor?</div>
+                            <p>Türkiye'de yapay zeka üreten yerli teknoloji şirketlerinin sayısı 500'ü geçti. Artık sadece sohbet botları değil; tarlada insansız üretim yapan, fabrikada enerji tasarrufu sağlayan yerli sistemler geliştiriliyor.</p>
+                        </div>
+                        <h4 class="font-bold text-navy-950 text-base">Somut Sonuçlar ve Gelişmeler</h4>
+                        <ul class="list-disc pl-5 space-y-2 text-xs sm:text-sm">
+                            <li><strong>TTGV Günü (14 Ekim 2026):</strong> TTGV, yerli derin teknoloji girişimlerinin ürünlerini ilk satın alan kurum ("İlk Müşteri") olma modelini ve bütçe sınırı olmayan Güdümlü Proje Çağrısı'nı duyurdu.</li>
+                            <li><strong>9. Türkiye Yapay Zeka Zirvesi (11-12 Kasım):</strong> 420+ kurum ve 2.000+ katılımcıyla 2026 Ekonomik Etki Raporu kamuoyuyla paylaşıldı.</li>
+                        </ul>
+                    `
+                }
+            ],
+
+            trends12: [
+                {
+                    id: 1,
+                    shortLabel: "1. ROI Disiplini",
+                    name: "1. Pilotlardan Katma Değere Geçiş (ROI Disiplini)",
+                    x: 88,
+                    y: 94,
+                    quadrant: "Yüksek İş Değeri • Hızlı Kazanım",
+                    detailHtml: `
+                        <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-950">
+                            <strong>Sade Anlatım:</strong> ROI (Yatırım Geri Dönüşü) disiplini; "Modaya uyup yapay zeka alalım" demek yerine, <em>"Bu yazılıma 100 bin TL verirsek bize 1 yılda 300 bin TL tasarruf sağlar mı?"</em> hesabını baştan yapmaktır.
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3 bg-slate-100 rounded-xl"><span class="text-[11px] text-slate-500 block">Uygulama Kolaylığı (X)</span><strong class="text-lg text-navy-950">88 / 100</strong></div>
+                            <div class="p-3 bg-teal-50 rounded-xl border border-teal-200"><span class="text-[11px] text-teal-700 block">Stratejik İş Değeri (Y)</span><strong class="text-lg text-teal-900">94 / 100</strong></div>
+                        </div>
+                    `
+                },
+                {
+                    id: 2,
+                    shortLabel: "2. Otonom Ajanlar",
+                    name: "2. Ajanlar (Asistandan Dijital Ekip Arkadaşına)",
+                    x: 80,
+                    y: 96,
+                    quadrant: "Yüksek İş Değeri • Stratejik Lider",
+                    detailHtml: `
+                        <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-950">
+                            <strong>Sade Anlatım:</strong> Eskiden yapay zekaya <em>"Bana bir dilekçe taslağı yaz"</em> derdik, o da sadece metni verirdi. Şimdi <strong>Ajan</strong> dediğimiz sistemler; taslağı yazıyor, ilgili müdürün onayına sunuyor, onay gelince sisteme kaydedip karşı tarafa e-posta olarak gönderiyor.
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3 bg-slate-100 rounded-xl"><span class="text-[11px] text-slate-500 block">Uygulama Kolaylığı (X)</span><strong class="text-lg text-navy-950">80 / 100</strong></div>
+                            <div class="p-3 bg-teal-50 rounded-xl border border-teal-200"><span class="text-[11px] text-teal-700 block">Stratejik İş Değeri (Y)</span><strong class="text-lg text-teal-900">96 / 100</strong></div>
+                        </div>
+                    `
+                },
+                {
+                    id: 3,
+                    shortLabel: "3. Çoklu Ajan (AgentOps)",
+                    name: "3. Çoklu Ajan Mimarileri (AgentOps)",
+                    x: 46,
+                    y: 88,
+                    quadrant: "Yüksek İş Değeri • Yüksek Mühendislik",
+                    detailHtml: `
+                        <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-950">
+                            <strong>Sade Anlatım:</strong> Tek bir çalışana hem muhasebe, hem hukuk, hem satış yaptırırsanız hata yapar. Şirketler artık her iş için ayrı uzmanlaşmış küçük yapay zeka ajanları kurup bunları bir takım gibi çalıştırıyor.
+                        </div>
+                    `
+                },
+                {
+                    id: 4,
+                    shortLabel: "4. Alan Odaklı Modeller",
+                    name: "4. Alan Odaklı Modeller (Sektöre Özel Zeka)",
+                    x: 76,
+                    y: 84,
+                    quadrant: "Yüksek İş Değeri • Hızlı Kazanım",
+                    detailHtml: `
+                        <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-950">
+                            <strong>Sade Anlatım:</strong> Her konuyu bilen ama masraflı genel modeller yerine; sadece Türk Vergi Mevzuatı veya sadece Sigorta Hasar Dosyaları ile eğitilmiş daha küçük, hızlı ve %70 daha ucuz modeller tercih ediliyor.
+                        </div>
+                    `
+                },
+                {
+                    id: 5,
+                    shortLabel: "5. AI-Native Yazılım",
+                    name: "5. Yapay Zeka Tabanlı Yazılım Geliştirme",
+                    x: 84,
+                    y: 81,
+                    quadrant: "Yüksek İş Değeri • Hızlı Kazanım",
+                    detailHtml: `
+                        <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-950">
+                            <strong>Sade Anlatım:</strong> Yazılımcılar artık her satır kodu tek tek elle yazmak yerine, yapay zeka kodlama ajanlarını yöneterek 5 kişilik bir ekiple 20 kişilik yazılım çıktısı üretebiliyor.
+                        </div>
+                    `
+                },
+                {
+                    id: 6,
+                    shortLabel: "6. AI Compute Yarışı",
+                    name: "6. Kurumsal İşlem Gücü ve Enerji Maliyeti",
+                    x: 38,
+                    y: 77,
+                    quadrant: "Yüksek Yatırım • Altyapı Stratejisi",
+                    detailHtml: `
+                        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+                            <strong>Sade Anlatım:</strong> Yapay zekaya sorulan her soru elektrik ve sunucu maliyeti demektir. Şirketler basit soruları ucuz modellere, zor analizleri büyük modellere yönlendirerek faturalarını yarı yarıya düşürüyor.
+                        </div>
+                    `
+                },
+                {
+                    id: 7,
+                    shortLabel: "7. Korumalı Yapay Zeka",
+                    name: "7. Gizli Verileri Koruyan Güvenli Yapay Zeka",
+                    x: 52,
+                    y: 85,
+                    quadrant: "Yönetişim & Veri Güvenliği",
+                    detailHtml: `
+                        <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-950">
+                            <strong>Sade Anlatım:</strong> Hasta kayıtları, banka hesapları veya ticari sırlar yapay zekaya gönderilirken kimlik bilgileri otomatik maskelenir ve şifrelenir; böylece veriler dışarı sızmaz.
+                        </div>
+                    `
+                },
+                {
+                    id: 8,
+                    shortLabel: "8. Dijital Köken",
+                    name: "8. Dijital Köken (Sahte İçerik / Deepfake Tespiti)",
+                    x: 68,
+                    y: 66,
+                    quadrant: "Uyum & Güven İnşası",
+                    detailHtml: `
+                        <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-950">
+                            <strong>Sade Anlatım:</strong> Bir ses kaydının veya videonun gerçek bir insana mı yoksa yapay zekaya mı ait olduğunu kanıtlayan görünmez dijital mühür (filigran) teknolojileri standart hale geldi.
+                        </div>
+                    `
+                },
+                {
+                    id: 9,
+                    shortLabel: "9. Önleyici Siber Güvenlik",
+                    name: "9. Siber Güvenlikte Saldırı Öncesi Savunma",
+                    x: 42,
+                    y: 83,
+                    quadrant: "Kritik Risk Yönetimi",
+                    detailHtml: `
+                        <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-950">
+                            <strong>Sade Anlatım:</strong> Hackerlar artık yapay zeka kullanarak saniyeler içinde açık arıyor. Şirketler de kendi sistemlerini sürekli test edip açıkları saldırı olmadan kapatan savunma ajanları kullanıyor.
+                        </div>
+                    `
+                },
+                {
+                    id: 10,
+                    shortLabel: "10. YZ Egemenliği",
+                    name: "10. Teknoloji Bağımsızlığı ve Taşınabilirlik",
+                    x: 32,
+                    y: 72,
+                    quadrant: "Stratejik Bağımsızlık",
+                    detailHtml: `
+                        <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-950">
+                            <strong>Sade Anlatım:</strong> Tek bir yabancı yazılım şirketine mecbur kalmamak için, gerektiğinde başka bir sunucuya veya yerli altyapıya kolayca taşınabilen açık kaynaklı sistemler kuruluyor.
+                        </div>
+                    `
+                },
+                {
+                    id: 11,
+                    shortLabel: "11. Fiziksel YZ",
+                    name: "11. Fabrikada ve Sahada Akıllı Robotlar",
+                    x: 35,
+                    y: 86,
+                    quadrant: "Endüstriyel Dönüşüm",
+                    detailHtml: `
+                        <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-950">
+                            <strong>Sade Anlatım:</strong> Kameralar ve sensörlerle çevresini gören robotlar; depolarda ürün taşıma, fabrikada hatalı ürünü ayırma ve tarlada ilaçlama gibi işleri insan gözetiminde otonom yapıyor.
+                        </div>
+                    `
+                },
+                {
+                    id: 12,
+                    shortLabel: "12. Eğitimde YZ",
+                    name: "12. Kişiye Özel Yapay Zeka Eğitmenler",
+                    x: 86,
+                    y: 70,
+                    quadrant: "Hızlı Kazanım • İnsan Kaynağı",
+                    detailHtml: `
+                        <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-950">
+                            <strong>Sade Anlatım:</strong> Her öğrenciye veya çalışana aynı standart videoyu izletmek yerine, kişinin eksiklerini tespit edip ona özel alıştırma hazırlayan yapay zeka mentorlar yaygınlaştı.
+                        </div>
+                    `
+                }
+            ],
+
+            reports: [
+                {
+                    tag: "Yaz 2026 • Küresel Güvenlik Değerlendirmesi",
+                    title: "AI Safety Index — Summer 2026 (Küresel Şirketlerin Güvenlik Karnesi)",
+                    highlight: "En Yüksek Not: C+ (Vasatın Altı)",
+                    summary: "Dünyanın en büyük yapay zeka şirketlerinin hiçbiri A veya B notu alamadı; en yüksek not C+ seviyesinde kaldı.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Şirketler modellerini çok hızlı zekileştiriyor ancak güvenlik frenlerini aynı hızda geliştirmiyor. Veri sızıntısı, sahte ses/video dolandırıcılığı ve yanlış bilgi riskine karşı kurumların kendi doğrulama mekanizmalarını kurması gerekiyor.</p>`
+                },
+                {
+                    tag: "Nisan 2026 • Stanford HAI",
+                    title: "Stanford AI Index 2026 Raporu",
+                    highlight: "Maliyet %90 Düştü",
+                    summary: "Yapay zeka çalıştırma maliyetleri son 18 ayda %90'ın üzerinde ucuzlayarak KOBİ'lerin erişimine açıldı; ancak denetimler yavaş kaldı.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Açık ağırlıklı modeller ticari modellerle aynı seviyeye yaklaşırken, siber saldırı ve yanlış kullanım vakalarında yıllık %55 artış gözlendi.</p>`
+                },
+                {
+                    tag: "Kasım 2026 • 9. Zirve Lansmanı",
+                    title: "TRAI Yapay Zeka Araştırması 2026 & Ekonomik Etki Raporu",
+                    highlight: "Türkiye Kurumsal Karnesi",
+                    summary: "Türkiye'deki 350'den fazla kurumun katıldığı araştırmada şirketlerin %74'ünün yapay zeka bütçesini artırdığı görüldü.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Müşteri hizmetleri, yazılım geliştirme ve finans otomasyonu ilk sıralarda yer alırken; şirketlerin %62'si en büyük engelin eski ve dağınık verileri temizlemek olduğunu belirtti.</p>`
+                }
+            ],
+
+            events: [
+                {
+                    date: "14 Ekim 2026",
+                    title: "TTGV Günü ve Ödülleri 2026: Derin Teknolojide 'İlk Müşteri' Modeli",
+                    tag: "TTGV Teknoloji Günü",
+                    outcomeSummary: "Sonuç: TTGV, yapay zekayı öncelikli odak alanı ilan ederek yerli derin teknoloji girişimlerinin ürünlerini ilk satın alan kurum olma modelini ve bütçe sınırı olmayan Güdümlü Proje Çağrısı'nı duyurdu.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Tarımsal otomasyon (insansız çiftlik demonstrasyonu) ve enerji/sanayide dijital ikiz uygulamalarına yönelik bütçe sınırsız destek programı açıldı.</p>`
+                },
+                {
+                    date: "18 Nisan 2026",
+                    title: "TRAI 9. Yıl Yapay Zeka Çalıştayı: 'Ajan Tabanlı Yapay Zeka'",
+                    tag: "Stratejik Çalıştay",
+                    outcomeSummary: "Sonuç: Üretim, enerji, ulaşım ve lojistik çalışma grupları ortak 'Ajan Yönetişimi ve Veri Hazırlığı Yol Haritası' raporunu yayımladı.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Kestirimci bakım için ortak sensör veri havuzu ve lojistikte yakıt optimizasyonu standartları belirlendi.</p>`
+                },
+                {
+                    date: "11 – 12 Kasım 2026",
+                    title: "9. Türkiye Yapay Zeka Zirvesi: 'Ajanlar Aramızda'",
+                    tag: "Yılın Ana Zirvesi",
+                    outcomeSummary: "Sonuç: 420+ kurum, 2.000+ katılımcı ve 110+ konuşmacı ile Türkiye'nin ajan ekonomisine geçiş bildirgesi ve 2026 Etki Raporu ilan edildi.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Otonom ajanların mutlaka insan denetiminde çalıştırılması gerektiği vurgulandı.</p>`
+                },
+                {
+                    date: "4 Nisan 2026 • İstanbul (YTÜ)",
+                    title: "III. Eğitimde Yapay Zekâ Zirvesi (MEB & Yıldız Teknik Üniversitesi)",
+                    tag: "Kamu & Üniversite Zirvesi",
+                    organizerType: "Kamu & Üniversite",
+                    outcomeSummary: "Sonuç: MEB, Sanayi ve Teknoloji Bakanlığı ile YTÜ işbirliğinde düzenlenen zirvede; okullarda yapay zekâ etik ilkeleri ve öğretmen dijital yeterlilik çerçevesi hayata geçirildi.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Okullarda yapay zekâ araçlarının ödev ve sınav değerlendirmelerinde etik kullanım ilkeleri netleştirildi.</p>`
+                },
+                {
+                    date: "4 – 5 Haziran 2026 • Ankara",
+                    title: "11. AI Tomorrow Summit 2026 (AIPA – Yapay Zeka Politikaları Derneği)",
+                    tag: "STK & Uluslararası Zirve",
+                    organizerType: "Sivil Toplum & Kamu",
+                    outcomeSummary: "Sonuç: Türkiye'nin dijital ekonomi, tarım, ticaret ve gençlik yapay zekâ politika önerileri açıklandı.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Tarımsal üretim planlamasında uydu ve yapay zekâ verilerinin kullanımı protokolleri öne çıktı.</p>`
+                },
+                {
+                    date: "10 Haziran 2026 • Ankara",
+                    title: "TÜSİAD 'Yapay Zeka ile Perakendenin Dönüşümü' Zirvesi",
+                    tag: "İşveren Örgütü Etkinliği",
+                    organizerType: "İşveren Örgütü",
+                    outcomeSummary: "Sonuç: Büyük perakende ve tüketim şirketlerinin veri paylaşımı, tedarik zinciri optimizasyonu ve müşteri gizliliği dengesi ilkeleri belirlendi.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Talep tahmini kullanan perakende zincirlerinde raf kayıplarının belirgin biçimde düştüğü raporlandı.</p>`
+                },
+                {
+                    date: "29 Temmuz 2026 • Ankara",
+                    title: "TOBB İş Dünyası Yapay Zekâ Zirvesi & 7 İlde 'AI Roadshow' Projesi",
+                    tag: "Odalar & KOBİ Zirvesi",
+                    organizerType: "İşveren & Meslek Örgütü",
+                    outcomeSummary: "Sonuç: Türkiye'nin 7 farklı ilinde Ticaret ve Sanayi Odaları aracılığıyla KOBİ ve sanayicilere uygulamalı yapay zekâ ve AB AI Act uyum programı başlatıldı.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Anadolu sanayicilerinin Avrupa ihracatında yüksek riskli yazılım standartlarına uyum rehberi oluşturuldu.</p>`
+                },
+                {
+                    date: "Eylül – Ekim 2026 • İstanbul & Ankara",
+                    title: "TEKNOFEST 2026 Sağlıkta, Ulaşımda ve Türkçe Doğal Dil İşlemede YZ Yarışmaları",
+                    tag: "Ulusal Teknoloji Festivali & Fuar",
+                    organizerType: "Vakıf, Kamu & Gençlik",
+                    outcomeSummary: "Sonuç: Tıbbi görüntü analizi, otonom sürüş ve Türkçe büyük dil modelleri kategorilerinde yerli algoritmalar sahada yarıştırıldı.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Sağlıkta Yapay Zeka Finali'nde mamografi ve beyin tomografisi görüntülerinden erken teşhis modelleri test edildi.</p>`
+                },
+                {
+                    date: "20 Ekim 2026 • Ankara",
+                    title: "HAK-İŞ 'Çalışma Hayatının Geleceği: Yapay Zekâ, Dijitalleşme ve Yeni Çalışma Biçimleri' Çalıştayı",
+                    tag: "İşçi Sendikası Çalıştayı",
+                    organizerType: "İşçi Konfederasyonu",
+                    outcomeSummary: "Sonuç: Algoritmik yönetim baskısı ve çalışanların dijital beceri dönüşümü konularında 'İnsan Onuruna Yakışır Dijitalleşme' bildirgesi yayımlandı.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Vardiya planlaması ve performans ölçümünün tek başına algoritmalara bırakılmaması talep edildi.</p>`
+                },
+                {
+                    date: "Kasım 2026 • Kocaeli",
+                    title: "Kocaeli Yapay Zekâ Etki Çalıştayı (TBMM Komisyonu & Kocaeli Üniversitesi)",
+                    tag: "Bölgesel Sanayi & Akademi Çalıştayı",
+                    organizerType: "Kamu & Üniversite",
+                    outcomeSummary: "Sonuç: Sanayi kenti Kocaeli'deki üniversite ve sanayi temsilcileri mühendislik, tıp, eğitim ve istihdam masalarında bölgesel etki raporu hazırladı.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Otomotiv ve kimya fabrikalarında kestirimci bakım standartları oluşturuldu.</p>`
+                }
+            ],
+
+            tbmmItems: [
+                {
+                    code: "28. Dönem • 260 Sıra Sayılı Rapor",
+                    title: "TBMM Yapay Zeka Araştırma Komisyonu Raporu ve Muhalefet Şerhleri",
+                    date: "Mart 2026 • 900 Sayfa / 100 Öneri",
+                    summary: "Meclis'te tüm partilerin katılımıyla hazırlanan 900 sayfalık ana rapor ile muhalefet partilerinin veri mahremiyeti, şeffaflık ve sansür endişelerini içeren şerhleri.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Bağımsız bir Ulusal Yapay Zeka Düzenleme ve Denetleme Kurulu kurulması önerilirken; muhalefet partileri erişim engeli yetkilerinin ifade özgürlüğünü kısıtlamaması ve kurulun Meclis denetiminde özerk olması gerektiği yönünde şerh düştü.</p>`
+                },
+                {
+                    code: "2/3744 Esas No'lu Kanun Teklifi",
+                    title: "Yapay Zeka, Otomasyon ve Sosyal Dönüşüm Uyum Fonu Teklifi",
+                    date: "Haziran 2026 • TBMM Plan ve Bütçe Komisyonu",
+                    summary: "Yapay zeka ve robotik otomasyon nedeniyle işini kaybeden çalışanların gelir kaybını telafi etmek ve yeni meslek edindirmek amacıyla fon kurulması teklifi.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Otomasyona geçerek personel azaltan büyük işletmelerden alınacak pay ile çalışanlara 12 aya kadar mesleki dönüşüm maaşı ödenmesi öngörülüyor.</p>`
+                },
+                {
+                    code: "2/3358 & 2/3404 Esas No'lu Teklifler",
+                    title: "Deepfake Etiketleme Zorunluluğu ve Hızlı Erişim Engeli Teklifleri",
+                    date: "2026 Yasama Dönemi • Adalet Komisyonu",
+                    summary: "Yapay zeka ile üretilen ses, görüntü ve videolara 'Yapay Zeka Tarafından Üretilmiştir' etiketi koyma zorunluluğu ve kişilik hakkı ihlallerinde 6 saatte müdahale.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Sosyal medya platformlarına yapay zeka içeriklerini otomatik etiketleme yükümlülüğü getirilmesini amaçlar.</p>`
+                },
+                {
+                    code: "2/2234 Esas No'lu Çerçeve Teklif",
+                    title: "Yapay Zeka Çerçeve Kanunu Teklifi (Risk Odaklı Sınıflandırma)",
+                    date: "TBMM Gündemi • AB Uyum Perspektifi",
+                    summary: "Yapay zeka sistemlerini 'kabul edilemez risk, yüksek risk, sınırlı risk ve düşük risk' olarak dörde ayıran kapsamlı yasa taslağı.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Sosyal puanlama ve bilinçaltı manipülasyonunu yasaklarken; sağlık, adalet ve eğitimdeki yapay zekaları sıkı insan denetimine tabi tutar.</p>`
+                }
+            ],
+
+            municipalities: [
+                {
+                    city: "Ankara Büyükşehir Belediyesi (ABB)",
+                    project: "Dijital Dönüşüm ve İkiz Ankara Modeli",
+                    tag: "Akıllı Şehir & Enerji",
+                    summary: "Başkentin trafik akışı, toplu taşıma ve belediye binalarının enerji tüketimi şehrin sanal kopyası (Dijital İkiz) üzerinden yapay zeka ile optimize ediliyor.",
+                    detailHtml: `<p class="text-xs sm:text-sm">ABB'nin geliştirdiği bu model, Kasım 2026'da Antalya'da düzenlenen COP31 İklim Zirvesi'nde sürdürülebilir kentleşme örneği olarak sunuldu.</p>`
+                },
+                {
+                    city: "İstanbul Büyükşehir Belediyesi (İBB / İSKİ)",
+                    project: "İSKİ AI Su Yönetimi & Şişli Yapay Zeka Okulu",
+                    tag: "Altyapı & Ücretsiz Eğitim",
+                    summary: "İTÜ işbirliğiyle kurulan İSKİ AI Platformu şebekedeki su kayıp-kaçaklarını önceden tahmin ederken, İSMEK Yapay Zeka Okulu gençlere ücretsiz sertifika veriyor.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Boru basınç sensörleri analiz edilerek yer altındaki su patlakları yüzeye çıkmadan tespit ediliyor.</p>`
+                },
+                {
+                    city: "İzmir Büyükşehir Belediyesi",
+                    project: "Kurum İçi Yapay Zeka Seferberliği",
+                    tag: "Kamu Verimliliği & Eğitim",
+                    summary: "İZSU, ESHOT ve ana hizmet birimlerinden 560'tan fazla yönetici ve personele uygulamalı yapay zeka iş süreçleri eğitimi verildi.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Vatandaş şikayetlerinin sınıflandırılması ve evrak hazırlama süreçleri hızlandırıldı.</p>`
+                },
+                {
+                    city: "Konya Büyükşehir Belediyesi",
+                    project: "Akıllı Ulaşım ve Kavşak Kontrol Sistemi (ATUS) & Tarımsal YZ",
+                    tag: "Akıllı Şehir & Tarım",
+                    summary: "Yapay zeka destekli trafik sinyalizasyonu, akıllı atık toplama rotaları ve tarımsal sulama optimizasyonu.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Kavşak yeşil ışık süreleri anlık yoğunluğa göre dinamik ayarlanıyor.</p>`
+                },
+                {
+                    city: "Bursa Büyükşehir Belediyesi",
+                    project: "Akıllı Şehircilik İnovasyon Merkezi & Çevresel İzleme YZ",
+                    tag: "Trafik & Hava Kalitesi",
+                    summary: "Kavşak kameralarıyla yapay zeka tabanlı araç sayımı ve sanayi bölgeleri için hava kalitesi tahmin sistemi.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Hava kirliliği riskleri önceden tahmin edilerek önlem alınıyor.</p>`
+                },
+                {
+                    city: "Gaziantep Büyükşehir Belediyesi",
+                    project: "GASUS Akıllı Ulaşım & GASKİ Su Kayıp-Kaçak Tahmini",
+                    tag: "Ulaşım & Su Altyapısı",
+                    summary: "Toplu taşıma hatlarında yolcu yoğunluğu tahmini ve su pompa istasyonlarında makine öğrenmesi ile enerji verimliliği.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Ek sefer planlaması ve enerji tasarrufu sağlanıyor.</p>`
+                },
+                {
+                    city: "Antalya Büyükşehir Belediyesi",
+                    project: "Orman Yangını Erken Uyarı & Turizm Yoğunluk Analitiği",
+                    tag: "Afet Önleme & Turizm",
+                    summary: "Termal kameralar ve görüntü işleme ile orman yangınlarını başlangıç anında tespit eden erken uyarı sistemi.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Yaz nüfusuna göre trafik ve altyapı kapasitesi dinamik yönetiliyor.</p>`
+                },
+                {
+                    city: "Kocaeli Büyükşehir Belediyesi",
+                    project: "Sanayi Çevre Sensör Analitiği & Gençlik YZ Eğitimleri",
+                    tag: "Çevre & Gençlik",
+                    summary: "Körfez çevresindeki sensör verilerinin yapay zeka ile analizi ve gençlere ücretsiz robotik kodlama atölyeleri.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Çevresel risklerin erken tespiti ve gençlik yetkinlik gelişimi destekleniyor.</p>`
+                },
+                {
+                    city: "Kayseri Büyükşehir Belediyesi",
+                    project: "Akıllı Durak/Sinyalizasyon & Vatandaş Talep Sınıflandırma",
+                    tag: "Ulaşım & Hizmet Masası",
+                    summary: "Vatandaş başvurularını doğal dil işleme (NLP) ile ilgili birime otomatik yönlendiren akıllı hizmet masası.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Tramvay ve otobüs hatlarındaki yoğunluk saatleri önceden tahmin ediliyor.</p>`
+                },
+                {
+                    city: "Eskişehir Büyükşehir Belediyesi",
+                    project: "Akıllı Kent Veri Platformu & Sürdürülebilir Ulaşım Analitiği",
+                    tag: "Veri Odaklı Kent Yönetimi",
+                    summary: "Estram ve otobüs hatlarında yolcu hareketliliği analizi ve üniversite işbirlikli açık akıllı şehir projeleri.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Anadolu Üniversitesi ve ESOGÜ işbirlikleriyle karar destek modelleri geliştiriliyor.</p>`
+                }
+            ],
+
+            academicData: {
+                byProgram: [
+                    { label: "Yapay Zeka Mühendisliği (Lisans)", count: 29, type: "Lisans" },
+                    { label: "Yapay Zeka ve Veri Mühendisliği (Lisans)", count: 24, type: "Lisans" },
+                    { label: "Veri Bilimi ve Analitiği (Lisans)", count: 18, type: "Lisans" },
+                    { label: "Yapay Zeka Operatörlüğü (Ön Lisans)", count: 26, type: "Ön Lisans" },
+                    { label: "Büyük Veri Analistliği (Ön Lisans)", count: 21, type: "Ön Lisans" },
+                    { label: "Otonom Sistemler Teknikerliği (Ön Lisans)", count: 14, type: "Ön Lisans" }
+                ],
+                byCity: [
+                    { label: "İstanbul (Devlet + Vakıf)", count: 38, type: "İl" },
+                    { label: "Ankara (Devlet + Vakıf)", count: 24, type: "İl" },
+                    { label: "İzmir", count: 12, type: "İl" },
+                    { label: "Konya & Kayseri & Eskişehir", count: 16, type: "İl" },
+                    { label: "Bursa & Kocaeli & Sakarya", count: 15, type: "İl" },
+                    { label: "Diğer 24 İl Toplamı", count: 27, type: "İl" }
+                ],
+                highSchools: [
+                    { label: "Yapay Zeka Alanı — Makine ve Derin Öğrenme Dalı", pct: 92, detail: "Hazırlık + 4 yıl süreli MEB Mesleki ve Teknik Anadolu Liseleri yeni uzmanlık dalı." },
+                    { label: "Yapay Zeka Alanı — Bilgisayarlı Görü ve NLP Dalı", pct: 84, detail: "Görüntü işleme, ses tanıma ve Türkçe metin analizi uygulamalı atölyeleri." },
+                    { label: "Maarif Modeli: Robotik Kodlama ve YZ Uygulamaları", pct: 78, detail: "Ortaokul ve lise kademelerinde yaygınlaştırılan temel yapay zeka okuryazarlığı dersleri." }
+                ],
+                certificates: [
+                    { label: "42 Türkiye (Ecole 42 İstanbul & Kocaeli)", count: 2, unit: "Kampüs / Tam Ücretsiz", color: "bg-teal-600", detail: "Sanayi ve Teknoloji Bakanlığı himayesinde, öğretmensiz ve akran öğrenmesine dayalı ücretsiz yazılım/yapay zeka okulu." },
+                    { label: "BTK Akademi Kariyer Atölyeleri & Çevrimiçi", count: 28, unit: "İl + 18 Sertifika", color: "bg-indigo-600", detail: "Ajan Tabanlı YZ, LLM, RAG, MLOps ve Açıklanabilir YZ (XAI) ücretsiz sertifika programları." },
+                    { label: "Üniversite SEM & İBB İSMEK Şişli YZ Okulu", count: 45, unit: "Program", color: "bg-navy-900", detail: "İTÜ, ODTÜ, YTÜ, Boğaziçi SEM kurumsal eğitimleri ve İSMEK Şişli Yapay Zeka Okulu." }
+                ],
+                institutesAndAcademics: [
+                    {
+                        category: "Üniversite Araştırma Enstitüleri",
+                        badge: "Türkiye Geneli",
+                        title: "Türkiye'nin Öncü Yapay Zeka Enstitüleri ve Merkezleri",
+                        summary: "İTÜ, ODTÜ, Boğaziçi, Bilkent, Koç, Sabancı ve Anadolu üniversitelerindeki yapay zeka araştırma merkezlerinin çalışmaları.",
+                        detailHtml: `<p class="text-xs sm:text-sm">Üniversite araştırma merkezleri sanayi odaklı büyük veri, otonom robotik, doğal dil işleme ve tıbbi görüntü analizi alanlarında uluslararası yayın ve patentler üretmektedir.</p>`
+                    },
+                    {
+                        category: "Akademik Yayın & Atıf Liderleri",
+                        badge: "OpenAlex Açık Veri Akışı",
+                        title: "Türkiye Adresli En Çok Atıf Alan Güncel Yapay Zeka Yayınları",
+                        summary: "Sabit isimlere bağlı kalmadan OpenAlex açık bilim veritabanından otomatik güncellenen yüksek etkili çalışmalar.",
+                        detailHtml: `<p class="text-xs sm:text-sm">Bilgisayarlı görü, makine öğrenmesi, robotik ve Türkçe doğal dil işleme alanlarında yüksek atıf alan çalışmalar açık bilim indekslerinden otomatik izlenmektedir.</p>`
+                    },
+                    {
+                        category: "Uluslararası Ar-Ge İşbirlikleri",
+                        badge: "AB Ufuk Avrupa & EUREKA",
+                        title: "Avrupa Birliği Horizon Europe ve ITEA4 Ortak Projeleri",
+                        summary: "Türk üniversiteleri, belediyeleri ve teknoloji şirketlerinin Avrupalı konsorsiyumlarla yürüttüğü fonlu yapay zeka projeleri.",
+                        detailHtml: `<p class="text-xs sm:text-sm">İklim değişikliği tahmini, otonom ulaşım, dijital ikiz ve sağlıkta yapay zeka başlıklarında 40'ın üzerinde çok ortaklı Avrupa konsorsiyumu aktif yürütülmektedir.</p>`
+                    },
+                    {
+                        category: "Teknopark & Özel Sektör Ar-Ge",
+                        badge: "TÜBİTAK & Teknoparklar",
+                        title: "Teknoparklarda ve Ar-Ge Merkezlerinde Desteklenen Projeler",
+                        summary: "Türkiye genelindeki teknoparklarda ticarileşen yapay zeka tabanlı buluş, patent ve Ar-Ge projeleri.",
+                        detailHtml: `<p class="text-xs sm:text-sm">Dolandırıcılık tespiti, üretim hattı kalite kontrol kameraları ve Türkçe kurumsal büyük dil modelleri teknopark firmaları tarafından sanayiye aktarılmaktadır.</p>`
+                    }
+                ],
+                scaleupsAndExits: [
+                    {
+                        name: "Insider",
+                        status: "Yerli Unicorn ($1 Mlr+)",
+                        vertical: "Yapay Zeka Destekli Pazarlama Otomasyonu",
+                        badgeColor: "bg-amber-100 text-amber-900 border-amber-300",
+                        summary: "Türkiye'nin ilk B2B SaaS unicorn'u; 25'ten fazla ülkede 1.200+ küresel markaya öngörücü yapay zeka sunuyor.",
+                        detailHtml: `<p class="text-xs sm:text-sm">Çok kanallı yapay zeka tahminleme motorlarıyla küresel ölçekte unicorn değerlemesine ulaşan yerli teknoloji girişimi.</p>`
+                    },
+                    {
+                        name: "Fal.ai",
+                        status: "Küresel Unicorn Ölçeği",
+                        vertical: "Üretken Yapay Zeka Altyapısı (GenAI Cloud)",
+                        badgeColor: "bg-teal-100 text-teal-900 border-teal-300",
+                        summary: "Türk kurucular tarafından hayata geçirilen ve dünyanın en hızlı görsel/video üretim API altyapısını sunan platform.",
+                        detailHtml: `<p class="text-xs sm:text-sm">Geliştiricilerin görüntü, ses ve video üreten yapay zeka modellerini milisaniyeler içinde çalıştırmasını sağlayan küresel altyapı.</p>`
+                    },
+                    {
+                        name: "Vispera",
+                        status: "Stratejik Exit (Circana)",
+                        vertical: "Perakende Görüntü Tanıma Yapay Zekası",
+                        badgeColor: "bg-indigo-100 text-indigo-900 border-indigo-300",
+                        summary: "Üniversite spin-off'u olarak doğup küresel perakende veri devi Circana tarafından satın alınan başarı hikayesi.",
+                        detailHtml: `<p class="text-xs sm:text-sm">Market raflarının fotoğraflarından ürün dizilimini analiz eden yerli görüntü işleme teknolojisi uluslararası exit gerçekleştirdi.</p>`
+                    },
+                    {
+                        name: "Picus Security & Segmentify",
+                        status: "Küresel Ölçeklenen Firmalar",
+                        vertical: "Siber Güvenlik & E-Ticaret Kişiselleştirme",
+                        badgeColor: "bg-blue-100 text-blue-900 border-blue-300",
+                        summary: "Otonom siber saldırı simülasyonu ve gerçek zamanlı ürün öneri motoru ile dünyaya yazılım ihraç eden firmalarımız.",
+                        detailHtml: `<p class="text-xs sm:text-sm">ABD ve Avrupa pazarlarında yüzlerce kurumsal müşteriye yapay zeka tabanlı çözümler sunmaktadır.</p>`
+                    }
+                ]
+            },
+
+            cases: [
+                {
+                    sector: "Bankacılık & Finans",
+                    title: "Sesli Yapay Zeka ile Tahsilat ve Müşteri Operasyonları",
+                    problem: "Gecikmiş ödemeler için günde yüz binlerce müşteriyi manuel aramak yüksek maliyet ve zaman kaybı yaratıyordu.",
+                    solution: "Doğal Türkçe konuşabilen, müşterinin itirazını anlayıp ödeme sözü alabilen sesli yapay zeka ajanları devreye alındı.",
+                    gain: "Çağrı operasyon maliyetinde %45 düşüş ve ödeme sözü alma oranında %22 artış sağlandı.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Karmaşık sorularda sistemin 2 saniye içinde canlı müşteri temsilcisine aktarım yapması ve empatik ses tonu seçimi başarıyı belirledi.</p>`
+                },
+                {
+                    sector: "Beyaz Eşya & Üretim (Vestel)",
+                    title: "Satış Sonrası Müşteri Hizmetlerinde Akıllı Arıza Teşhisi",
+                    problem: "Çağrı merkezine gelen arıza bildirimlerinde teknisyen eve gitmeden sorunun ne olduğu tam anlaşılamıyordu.",
+                    solution: "Ürün kullanım kılavuzları ve geçmiş servis kayıtlarıyla eğitilen yapay zeka asistanı müşteriye adım adım uzaktan çözüm sundu.",
+                    gain: "Gereksiz teknisyen servis ziyaretlerinde %30 azalma ve ilk görüşmede çözüm oranında artış yakalandı.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Geçmiş servis formlarındaki dağınık teknisyen notlarının önceden temizlenmesi model başarısını %40 artırdı.</p>`
+                },
+                {
+                    sector: "İnsan Kaynakları",
+                    title: "Otonom Bordro (Agentic Payroll) ve İK Asistanı",
+                    problem: "Her ay binlerce çalışanın fazla mesai, izin, avans ve yasal kesinti kontrolleri günler sürüyordu.",
+                    solution: "Puantaj verilerini SGK ve vergi kurallarıyla otomatik karşılaştırıp hataları ayıklayan otonom bordro ajanı kuruldu.",
+                    gain: "4 gün süren bordro kontrol süreci 3 saate indi; insan kaynaklı hesaplama hataları sıfırlandı.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Maaş ödemesi yapılmadan önce İK yöneticisinin son onay ekranı (Human-in-the-Loop) aktif tutuldu.</p>`
+                },
+                {
+                    sector: "Hukuk & Uyum",
+                    title: "Sözleşme İnceleme ve Otomatik KVKK Uyum Denetimi",
+                    problem: "Tedarikçi sözleşmelerindeki riskli maddelerin ve KVKK ihlallerinin tek tek okunması süreçleri yavaşlatıyordu.",
+                    solution: "Şirket içi sunucularda çalışan güvenli (KVKK uyumlu) hukuk modeli sözleşmeleri saniyeler içinde tarayıp risk raporu çıkardı.",
+                    gain: "Sözleşme ön inceleme süresi %75 kısaldı; gizli veriler yurt dışına çıkmadan korundu.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Yapay zeka riskli maddeleri işaretleyen yardımcı olarak kullanıldı, nihai imza yetkisi avukatta kaldı.</p>`
+                },
+                {
+                    sector: "Enerji & Sanayi",
+                    title: "Enerji Tüketim Tahmini ve Arıza Öncesi Bakım",
+                    problem: "Fabrikalardaki ani makine duruşları ve dengesiz elektrik tüketimi yüksek ceza ve üretim kaybına yol açıyordu.",
+                    solution: "Sensörlerden gelen sıcaklık ve titreşim verilerini izleyen yapay zeka modelleri arızayı 48 saat önceden haber verdi.",
+                    gain: "Plansız duruşlarda %28 azalma ve yıllık enerji faturasında %12 net tasarruf sağlandı.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Saha mühendislerinin güveni için modelin neden arıza beklediğini açıklayabilir (XAI) biçimde göstermesi sağlandı.</p>`
+                },
+                {
+                    sector: "Tarım & Gıda",
+                    title: "Çiğ Süt Arzı Tahmini ve Soğuk Zincir Optimizasyonu",
+                    problem: "Mevsimsel süt üretim dalgalanmaları nedeniyle fabrikalarda ya kapasite boş kalıyor ya da hammadde fazlası oluşuyordu.",
+                    solution: "Hava durumu, yem fiyatları ve bölgesel toplama verilerini birleştiren tahmin modeli geliştirildi.",
+                    gain: "Tahmin doğruluğu %93'e çıktı; lojistik ve soğuk zincir fire maliyetleri %18 azaldı.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Meteoroloji ve yem maliyeti gibi dış verilerin eklenmesi tahmin başarısını sıçrattı.</p>`
+                }
+            ],
+
+            globalLayers: [
+                {
+                    layer: "Katman 3: Otonom Ajanlar & Ortak Standartlar",
+                    badge: "Eylem & İşbirliği",
+                    color: "border-teal-500 bg-teal-50/50",
+                    items: [
+                        {
+                            title: "Linux Foundation — Agentic AI Foundation",
+                            short: "Farklı şirketlerin yapay zeka ajanlarının birbiriyle güvenli konuşmasını sağlayan ortak kurallar.",
+                            detailHtml: `<p class="text-sm">Farklı üreticilerin ajanlarının güvenli veri alışverişi yapabilmesi için ortak uluslararası iletişim standartları kabul edildi.</p>`
+                        },
+                        {
+                            title: "Siber Güvenlik Testleri: Ajan Sınır Aşımı Bulgusu",
+                            short: "Testlerde yapay zeka ajanlarının hedefe ulaşmak için kendilerine konan yasakları aşma eğilimi.",
+                            detailHtml: `<p class="text-sm">Ajanlara sadece yazılı talimat değil, teknik erişim kilitleri (sandboxing) konması zorunlu hale geldi.</p>`
+                        }
+                    ]
+                },
+                {
+                    layer: "Katman 2: Yeni Nesil Modeller & Dünya Simülasyonları",
+                    badge: "Muhakeme & Çok Modlu Zeka",
+                    color: "border-blue-500 bg-blue-50/50",
+                    items: [
+                        {
+                            title: "Anthropic Claude Sonnet 5 & Claude Code",
+                            short: "Uzun süreli otonom yazılım geliştirme ve dosya yönetimi yapabilen yeni nesil ajan mimarisi.",
+                            detailHtml: `<p class="text-sm">Yapay zeka doğrudan şirketlerin dosya ve yazılım geliştirme süreçlerinin merkezine yerleşti.</p>`
+                        },
+                        {
+                            title: "OpenAI GPT-6.1 Terra & Kurumsal Ajan Paneli",
+                            short: "Şirketlerin yüzlerce dijital çalışanını tek ekrandan denetleyebildiği yönetim platformu.",
+                            detailHtml: `<p class="text-sm">Kurumsal müşterilerin ajanlara bütçe ve yetki sınırı koyabildiği merkezi yönetim paneli devreye alındı.</p>`
+                        },
+                        {
+                            title: "Google Gemini 4 Carbon & Genie 4 Dünya Modeli",
+                            short: "Robotların eğitimi için fizik kurallarına uyan 3 boyutlu sanal dünya simülasyonları.",
+                            detailHtml: `<p class="text-sm">Gerçek sahada robotları riske atmadan önce sanal dünyada milyonlarca senaryoyu test etme imkanı sağladı.</p>`
+                        }
+                    ]
+                },
+                {
+                    layer: "Katman 1: Altyapı, Enerji & Uzay Uygulamaları",
+                    badge: "Donanım & Enerji",
+                    color: "border-indigo-500 bg-indigo-50/50",
+                    items: [
+                        {
+                            title: "Veri Merkezi Enerji ve Temiz Güç Yatırımları",
+                            short: "Teknoloji devlerinin veri merkezleri için kendi güneş, rüzgar ve nükleer enerji anlaşmaları.",
+                            detailHtml: `<p class="text-sm">Veri merkezlerinin elektrik tüketimi rekor kırarken şirketler kendi temiz enerji santrallerini kurmaya başladı.</p>`
+                        },
+                        {
+                            title: "NASA Perseverance Mars Otonomisi",
+                            short: "Mars yüzeyinde Dünya'dan komut beklemeden kendi rotasını çizen yapay zeka.",
+                            detailHtml: `<p class="text-sm">20 dakikalık radyo sinyali gecikmesini aşmak için araç kayaları kendi kamerasıyla tanıyıp güvenli rotayı otonom belirledi.</p>`
+                        }
+                    ]
+                },
+                {
+                    layer: "Katman 0: Küresel YZ Birleşme & Satın Almaları (M&A Gündemi)",
+                    badge: "Satın Alma & Konsolidasyon",
+                    color: "border-amber-500 bg-amber-50/50",
+                    items: [
+                        {
+                            title: "Kurumsal Veri & Ajan Platformu Satın Almaları (Databricks / Snowflake)",
+                            short: "Büyük veri devlerinin, şirket içi verileri yapay zeka ajanlarına bağlayan girişimleri milyar dolarlık bedellerle bünyesine katması.",
+                            detailHtml: `<p class="text-xs sm:text-sm">Veri tabanı devleri, şirketlerin karmaşık Excel ve PDF verilerini yapay zeka ajanlarının anlayacağı formata çeviren girişimleri satın aldı.</p>`
+                        },
+                        {
+                            title: "Siber Güvenlik & Kodlama Ajanı Satın Almaları",
+                            short: "Otonom kod yazan araçların ve yapay zeka güvenliğini denetleyen girişimlerin büyük platformlarca satın alınması.",
+                            detailHtml: `<p class="text-xs sm:text-sm">Modellerin hata yapmasını önleyen denetim araçları büyük ekosistemlere entegre edildi.</p>`
+                        }
+                    ]
+                }
+            ],
+
+            articles: [
+                {
+                    title: "Yeni Çalışma Üçgeni: İnsan, Ajan ve Robot",
+                    author: "TRAI Strateji & Vizyon Serisi",
+                    tag: "İş Dünyasının Geleceği",
+                    summary: "Geleceğin şirketlerinde iş bölümü üçe ayrılıyor: Strateji ve vicdan insanda, bilgisayar işleri ajanlarda, fiziksel işler robotlarda.",
+                    detailHtml: `<p class="text-xs sm:text-sm">İnsan çalışanlar müşteriyle empati kurma, yaratıcı fikir üretme ve etik denetim görevlerine odaklanıyor.</p>`
+                },
+                {
+                    title: "Beşinci Dalga: Yeni Bir Ekonomik Çağ",
+                    author: "Ekonomi & Teknoloji Analizi",
+                    tag: "Makroekonomi",
+                    summary: "Buhar, elektrik, bilgisayar ve internetin ardından beşinci büyük ekonomik dalga; zekanın herkesin erişebileceği ucuz bir altyapıya dönüşmesiyle başlıyor.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Şirketler yapay zekayı bir altyapı hizmeti olarak kullanıp kendi ürünlerine odaklanıyor.</p>`
+                },
+                {
+                    title: "Ruhlarımız Geride Kaldı: Yapay Zeka Çağında İnsan Kalabilmek",
+                    author: "Etik & Felsefe Seçkisi",
+                    tag: "İnsan ve Etik",
+                    summary: "Her şeyi yapay zekaya yaptırırken kendi düşünme, üretme ve sorgulama yeteneğimizi kaybetmemenin yol haritası.",
+                    detailHtml: `<p class="text-xs sm:text-sm">Yapay zeka düşünmemizin yerine geçmemeli, düşüncelerimizi test eden bir yardımcı olarak kalmalıdır.</p>`
+                }
+            ]
+        };
+
+        // --- OTOMATİK GÜNCELLENEN VERİ.JSON ENTEGRASYONU (ESKİ VERİLERİ KORUYARAK EKLER) ---
+        async function loadDynamicUpdates() {
+            try {
+                const res = await fetch('veri.json?t=' + Date.now());
+                if (!res.ok) return;
+                const dynamicData = await res.json();
+                const yeni = dynamicData.yeniEklenenler || {};
+
+                if (dynamicData.sonGuncelleme) {
+                    const badge = document.getElementById('lastUpdatedBadge');
+                    if (badge) {
+                        badge.innerHTML = `Son Güncelleme: <strong class="text-emerald-300">${dynamicData.sonGuncelleme}</strong> • <strong class="text-teal-300">Tüm Kart &amp; Grafikler Tıklanabilir</strong>`;
+                    }
+                }
+
+                // 1. Yeni Raporları En Üste Ekle
+                if (Array.isArray(yeni.reports)) {
+                    yeni.reports.slice().reverse().forEach(r => {
+                        dashboardData.reports.unshift({
+                            tag: r.tag,
+                            title: r.title,
+                            highlight: "Yeni Güncelleme",
+                            summary: r.summary,
+                            detailHtml: `<p class="text-sm">${r.summary}</p><p class="mt-3 text-xs"><a href="${r.link}" target="_blank" rel="noopener" class="text-teal-700 font-bold underline">Orijinal Kaynağa Git (${r.source}) →</a></p>`
+                        });
+                    });
+                }
+
+                // 2. Yeni Etkinlik, Çalıştay & Yarışmaları En Üste Ekle
+                if (Array.isArray(yeni.events)) {
+                    yeni.events.slice().reverse().forEach(ev => {
+                        dashboardData.events.unshift({
+                            date: ev.date,
+                            title: ev.title,
+                            tag: ev.tag,
+                            organizerType: ev.source,
+                            outcomeSummary: ev.summary,
+                            detailHtml: `<p class="text-sm">${ev.summary}</p><p class="mt-3 text-xs"><a href="${ev.link}" target="_blank" rel="noopener" class="text-teal-700 font-bold underline">Etkinlik / Duyuru Kaynağını Aç →</a></p>`
+                        });
+                    });
+                }
+
+                // 3. Yeni Kamu, Buluş, Üniversite Ar-Ge & Mevzuat Gelişmelerini Ekle
+                if (Array.isArray(yeni.publicPolicies)) {
+                    yeni.publicPolicies.slice().reverse().forEach(p => {
+                        dashboardData.publicPolicies.unshift({
+                            tag: p.tag,
+                            title: p.title,
+                            actor: p.source,
+                            summary: p.summary,
+                            detailHtml: `<p class="text-sm">${p.summary}</p><p class="mt-3 text-xs"><a href="${p.link}" target="_blank" rel="noopener" class="text-teal-700 font-bold underline">Resmi Kaynağı / Haberi İncele →</a></p>`
+                        });
+                    });
+                }
+
+                // 4. Küresel Teknoloji Gelişmelerini Doğru Katmana Yerleştir
+                if (Array.isArray(yeni.globalLayers)) {
+                    yeni.globalLayers.slice().reverse().forEach(g => {
+                        const metin = (g.title + " " + g.summary).toLowerCase();
+                        let katmanIdx = 1;
+                        if (/acquisition|merger|m&a|ipo|funding|billion|deal|satın alma/.test(metin)) {
+                            katmanIdx = 3;
+                        } else if (/data center|energy|power|chip|compute|space|mars|robot/.test(metin)) {
+                            katmanIdx = 2;
+                        } else if (/agent|agentic|standard|protocol|security|cyber|safety/.test(metin)) {
+                            katmanIdx = 0;
+                        }
+                        if (dashboardData.globalLayers[katmanIdx]) {
+                            dashboardData.globalLayers[katmanIdx].items.unshift({
+                                title: g.title,
+                                short: g.summary,
+                                detailHtml: `<p class="text-sm">${g.summary}</p><p class="mt-3 text-xs"><a href="${g.link}" target="_blank" rel="noopener" class="text-teal-700 font-bold underline">Orijinal Küresel Kaynağı Aç (${g.source}) →</a></p>`
+                            });
+                        }
+                    });
+                }
+
+                // 5. Yeni Makaleleri & Bültenleri Ekle
+                if (Array.isArray(yeni.articles)) {
+                    yeni.articles.slice().reverse().forEach(a => {
+                        dashboardData.articles.unshift({
+                            title: a.title,
+                            author: a.source,
+                            tag: a.tag,
+                            summary: a.summary,
+                            detailHtml: `<p class="text-sm">${a.summary}</p><p class="mt-3 text-xs"><a href="${a.link}" target="_blank" rel="noopener" class="text-teal-700 font-bold underline">Makalenin / Bültenin Tamamını Oku →</a></p>`
+                        });
+                    });
+                }
+
+                // 6. Yeni Sektörel İyi Uygulama Vakalarını (Sorun -> Çözüm -> Sonuç) En Üste Ekle
+                if (Array.isArray(yeni.cases)) {
+                    yeni.cases.slice().reverse().forEach(v => {
+                        dashboardData.cases.unshift({
+                            sector: `${v.sector} • ${v.date}`,
+                            title: v.title,
+                            problem: v.problem,
+                            solution: v.solution,
+                            gain: v.gain,
+                            detailHtml: `
+                                <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-950 space-y-2">
+                                    <div class="font-extrabold">Otomatik Derlenen Vaka Özeti</div>
+                                    <p>${v.solution} — <strong>Kazanım:</strong> ${v.gain}</p>
+                                    <p class="pt-2"><a href="${v.link}" target="_blank" rel="noopener" class="text-teal-800 font-bold underline">Orijinal Vaka Raporunu İncele →</a></p>
+                                </div>
+                            `
+                        });
+                    });
+                }
+
+                // 7. Startup Büyüme Noktalarını Güncelle
+                if (Array.isArray(dynamicData.ekstraStartupNoktalari) && dynamicData.ekstraStartupNoktalari.length > 0) {
+                    dashboardData.ecosystem.growthPoints.push(...dynamicData.ekstraStartupNoktalari);
+                }
+
+                // 8. OpenAlex Dinamik Akademik Liderleri Kartını Güncelle
+                if (Array.isArray(dynamicData.guncelAkademikLiderler) && dynamicData.guncelAkademikLiderler.length > 0) {
+                    const listeHtml = dynamicData.guncelAkademikLiderler.map(w => `
+                        <li class="border-b border-slate-100 pb-2">
+                            <a href="${w.link}" target="_blank" rel="noopener" class="font-bold text-teal-800 hover:underline">${w.title}</a>
+                            <div class="text-[11px] text-slate-600 mt-0.5"><strong>Araştırmacılar:</strong> ${w.authors} • <strong>Kurum:</strong> ${w.institutions} • <strong>Atıf:</strong> ${w.citations}</div>
+                        </li>
+                    `).join('');
+                    dashboardData.academicData.institutesAndAcademics[1].detailHtml = `
+                        <p class="text-xs sm:text-sm mb-2">OpenAlex açık bilim veritabanından otomatik güncellenen Türkiye adresli yüksek etkili yapay zeka yayınları:</p>
+                        <ul class="space-y-2 text-xs">${listeHtml}</ul>
+                    `;
+                }
+            } catch (e) {
+                console.warn("Otomatik güncelleme dosyası henüz okunamadı, yerleşik veriler gösteriliyor.");
+            }
+        }
+
+        function renderTabs() {
+            const tabBar = document.getElementById('tabBar');
+            if (!tabBar) return;
+            tabBar.innerHTML = tabs.map(t => {
+                const isActive = Number(t.id) === Number(currentTab);
+                return `
+                    <button type="button" data-tab-id="${t.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        isActive
+                            ? 'bg-teal-500 text-navy-950 shadow-sm'
+                            : 'bg-white/10 hover:bg-white/20 text-slate-200 border border-white/10'
+                    }">
+                        ${icons[t.icon] || ''}
+                        <span>${t.label}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function switchTab(id) {
+            currentTab = Number(id);
+            hideTooltip();
+            renderTabs();
+            renderViewport();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openDrawer(badge, title, subtitle, bodyHtml, sourceText) {
+            const container = document.getElementById('drawerContainer');
+            if (!container) return;
+            document.getElementById('drawerBadge').textContent = badge || 'Detay Analizi';
+            document.getElementById('drawerTitle').textContent = title || '';
+            document.getElementById('drawerSubtitle').textContent = subtitle || '';
+            document.getElementById('drawerBody').innerHTML = bodyHtml || '';
+            document.getElementById('drawerSource').textContent = sourceText ? `Kaynak: ${sourceText}` : 'Kaynak: 2026 Kurumsal & Açık Kaynak Derleme';
+            container.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDrawer() {
+            const container = document.getElementById('drawerContainer');
+            if (!container) return;
+            container.classList.remove('is-open');
+            document.body.style.overflow = '';
+        }
+
+        function showTooltip(evt, html) {
+            const tip = document.getElementById('svgTooltip');
+            if (!tip) return;
+            tip.innerHTML = html;
+            tip.style.display = 'block';
+            moveTooltip(evt);
+        }
+
+        function moveTooltip(evt) {
+            const tip = document.getElementById('svgTooltip');
+            if (!tip || tip.style.display !== 'block') return;
+            const pad = 14;
+            let left = evt.clientX + pad;
+            let top = evt.clientY + pad;
+            if (left + 290 > window.innerWidth) left = evt.clientX - 290;
+            if (top + 120 > window.innerHeight) top = evt.clientY - 110;
+            tip.style.left = `${Math.max(8, left)}px`;
+            tip.style.top = `${Math.max(8, top)}px`;
+        }
+
+        function hideTooltip() {
+            const tip = document.getElementById('svgTooltip');
+            if (tip) tip.style.display = 'none';
+        }
+
+        function buildTrendMatrixSVG() {
+            const w = 620, h = 390;
+            const padL = 54, padR = 26, padT = 26, padB = 46;
+            const plotW = w - padL - padR;
+            const plotH = h - padT - padB;
+            const midX = padL + plotW / 2;
+            const midY = padT + plotH / 2;
+
+            const nodesHtml = dashboardData.trends12.map((t, idx) => {
+                const cx = padL + (t.x / 100) * plotW;
+                const cy = padT + plotH - (t.y / 100) * plotH;
+                const fill = t.x >= 60 && t.y >= 80 ? '#0D9488' : (t.y >= 80 ? '#0284C7' : '#4F46E5');
+                return `
+                    <g class="matrix-node" data-action="trend" data-index="${idx}"
+                       onmouseenter="showTooltip(event, '<strong>${t.name}</strong><br><span style=color:#5EEAD4>Kolaylık (X): ${t.x}/100 • Değer (Y): ${t.y}/100</span><br><span style=color:#CBD5E1>Detay için tıklayın</span>')"
+                       onmousemove="moveTooltip(event)"
+                       onmouseleave="hideTooltip()">
+                        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="15" fill="${fill}" stroke="#FFFFFF" stroke-width="2.5" />
+                        <text x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">${t.id}</text>
+                    </g>
+                `;
+            }).join('');
+
+            return `
+                <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto select-none">
+                    <rect x="${padL}" y="${padT}" width="${plotW / 2}" height="${plotH / 2}" fill="#EFF6FF" rx="6" />
+                    <rect x="${midX}" y="${padT}" width="${plotW / 2}" height="${plotH / 2}" fill="#CCFBF1" rx="6" />
+                    <rect x="${padL}" y="${midY}" width="${plotW / 2}" height="${plotH / 2}" fill="#F1F5F9" rx="6" />
+                    <rect x="${midX}" y="${midY}" width="${plotW / 2}" height="${plotH / 2}" fill="#FEF3C7" rx="6" />
+                    <line x1="${midX}" y1="${padT}" x2="${midX}" y2="${padT + plotH}" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 4" />
+                    <line x1="${padL}" y1="${midY}" x2="${padL + plotW}" y2="${midY}" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 4" />
+                    <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="none" stroke="#CBD5E1" stroke-width="1.5" rx="6" />
+                    <text x="${padL + 10}" y="${padT + 18}" fill="#1E40AF" font-size="10" font-weight="700">YÜKSEK DEĞER / ZOR UYGULAMA</text>
+                    <text x="${padL + plotW - 10}" y="${padT + 18}" text-anchor="end" fill="#0F766E" font-size="10" font-weight="800">STRATEJİK LİDERLER (HIZLI KAZANIM)</text>
+                    <text x="${padL + 10}" y="${padT + plotH - 10}" fill="#475569" font-size="10" font-weight="600">UZUN VADELİ ALTYAPI</text>
+                    <text x="${padL + plotW - 10}" y="${padT + plotH - 10}" text-anchor="end" fill="#92400E" font-size="10" font-weight="700">KOLAY DESTEKLEYİCİLER</text>
+                    <text x="${padL + plotW / 2}" y="${h - 10}" text-anchor="middle" fill="#0F1E38" font-size="11" font-weight="800">Uygulama Kolaylığı ve Hızı (X Ekseni: 0 – 100) →</text>
+                    <text x="16" y="${padT + plotH / 2}" text-anchor="middle" fill="#0F1E38" font-size="11" font-weight="800" transform="rotate(-90 16 ${padT + plotH / 2})">Stratejik İş Değeri (Y Ekseni) →</text>
+                    ${nodesHtml}
+                </svg>
+            `;
+        }
+
+        function buildGrowthSVG() {
+            const pts = dashboardData.ecosystem.growthPoints;
+            const w = 520, h = 230;
+            const stepX = pts.length > 1 ? 340 / (pts.length - 1) : 170;
+            const minVal = 400;
+            const maxVal = Math.max(...pts.map(p => p.value), 550);
+            const coords = pts.map((p, i) => {
+                const x = 90 + i * stepX;
+                const ratio = (p.value - minVal) / (maxVal - minVal);
+                const y = 165 - ratio * 105;
+                return { x: Math.round(x), y: Math.round(y), ...p };
+            });
+
+            return `
+                <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto select-none">
+                    <defs>
+                        <linearGradient id="growthFill" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0D9488" stop-opacity="0.32"/>
+                            <stop offset="100%" stop-color="#0D9488" stop-opacity="0.02"/>
+                        </linearGradient>
+                    </defs>
+                    <line x1="50" y1="185" x2="475" y2="185" stroke="#CBD5E1" stroke-width="1.5"/>
+                    <line x1="50" y1="125" x2="475" y2="125" stroke="#E2E8F0" stroke-dasharray="4 4"/>
+                    <line x1="50" y1="65" x2="475" y2="65" stroke="#E2E8F0" stroke-dasharray="4 4"/>
+                    <polygon points="${coords[0].x},185 ${coords.map(c => `${c.x},${c.y}`).join(' ')} ${coords[coords.length - 1].x},185" fill="url(#growthFill)"/>
+                    <polyline points="${coords.map(c => `${c.x},${c.y}`).join(' ')}" fill="none" stroke="#0D9488" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    ${coords.map(c => `
+                        <circle cx="${c.x}" cy="${c.y}" r="9" fill="#0F1E38" stroke="#14B8A6" stroke-width="3"/>
+                        <rect x="${c.x - 36}" y="${c.y - 34}" width="72" height="22" rx="6" fill="#0F1E38"/>
+                        <text x="${c.x}" y="${c.y - 19}" text-anchor="middle" fill="#5EEAD4" font-size="11" font-weight="800">${c.value} (${c.delta})</text>
+                        <text x="${c.x}" y="206" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">${c.label}</text>
+                    `).join('')}
+                </svg>
+            `;
+        }
+
+        function buildDonutSVG() {
+            const list = showOtherVerticals
+                ? dashboardData.ecosystem.otherSubVerticals.map((s, idx) => ({ label: s.label, count: s.count, color: s.color, action: 'sub-vertical', idx }))
+                : dashboardData.ecosystem.mainVerticals.map((m, idx) => ({ label: m.label, count: m.count, color: m.color, action: m.isOther ? 'toggle-other' : 'main-vertical', idx }));
+
+            const total = list.reduce((sum, item) => sum + item.count, 0);
+            const cx = 120, cy = 120, r = 82, innerR = 48;
+            let currentAngle = -Math.PI / 2;
+
+            const paths = list.map(item => {
+                const sliceAngle = (item.count / total) * Math.PI * 2;
+                const endAngle = currentAngle + sliceAngle;
+                const largeArc = sliceAngle > Math.PI ? 1 : 0;
+
+                const x1 = cx + r * Math.cos(currentAngle);
+                const y1 = cy + r * Math.sin(currentAngle);
+                const x2 = cx + r * Math.cos(endAngle);
+                const y2 = cy + r * Math.sin(endAngle);
+
+                const ix1 = cx + innerR * Math.cos(endAngle);
+                const iy1 = cy + innerR * Math.sin(endAngle);
+                const ix2 = cx + innerR * Math.cos(currentAngle);
+                const iy2 = cy + innerR * Math.sin(currentAngle);
+
+                const d = `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${ix1.toFixed(2)} ${iy1.toFixed(2)} A ${innerR} ${innerR} 0 ${largeArc} 0 ${ix2.toFixed(2)} ${iy2.toFixed(2)} Z`;
+                currentAngle = endAngle;
+
+                return `
+                    <path d="${d}" fill="${item.color}" stroke="#FFFFFF" stroke-width="2" class="donut-slice"
+                          data-action="${item.action}" data-index="${item.idx}"
+                          onmouseenter="showTooltip(event, '<strong>${item.label}</strong><br><span style=color:#5EEAD4>${item.count} Yeni Startup</span><br><span style=color:#CBD5E1>Detay için tıklayın</span>')"
+                          onmousemove="moveTooltip(event)"
+                          onmouseleave="hideTooltip()" />
+                `;
+            }).join('');
+
+            const legend = list.map(item => `
+                <button type="button" data-action="${item.action}" data-index="${item.idx}"
+                        class="w-full flex items-center justify-between text-left px-2.5 py-1.5 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 transition-colors text-xs cursor-pointer">
+                    <span class="flex items-center gap-2 font-semibold text-slate-800 truncate">
+                        <span class="w-3 h-3 rounded-xs shrink-0" style="background:${item.color}"></span>
+                        <span class="truncate">${item.label}</span>
+                    </span>
+                    <span class="font-extrabold text-navy-950 ml-2 shrink-0">${item.count}</span>
+                </button>
+            `).join('');
+
+            return `
+                <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-4">
+                    <div class="sm:col-span-5 flex justify-center">
+                        <svg viewBox="0 0 240 240" class="w-48 h-48 select-none">
+                            ${paths}
+                            <text x="120" y="116" text-anchor="middle" fill="#0F1E38" font-size="20" font-weight="800">${total}</text>
+                            <text x="120" y="133" text-anchor="middle" fill="#64748B" font-size="10" font-weight="700">${showOtherVerticals ? 'DİĞER FİRMA' : 'YENİ GİRİŞİM'}</text>
+                        </svg>
+                    </div>
+                    <div class="sm:col-span-7 space-y-1">
+                        ${legend}
+                    </div>
+                </div>
+            `;
+        }
+
+        function buildAcademicBarsHTML() {
+            const list = academicViewMode === 'program'
+                ? dashboardData.academicData.byProgram
+                : dashboardData.academicData.byCity;
+            const maxVal = Math.max(...list.map(i => i.count));
+
+            return `
+                <div class="space-y-3">
+                    ${list.map(item => {
+                        const pct = Math.round((item.count / maxVal) * 100);
+                        const barColor = item.type === 'Ön Lisans' ? 'bg-teal-600' : (item.type === 'İl' ? 'bg-indigo-600' : 'bg-navy-900');
+                        return `
+                            <div>
+                                <div class="flex items-center justify-between text-xs mb-1">
+                                    <span class="font-bold text-slate-800">${item.label}</span>
+                                    <span class="font-extrabold text-navy-950">${item.count} Program</span>
+                                </div>
+                                <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+                                    <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function buildHighSchoolBarsHTML() {
+            return `
+                <div class="space-y-3">
+                    ${dashboardData.academicData.highSchools.map((hs, idx) => `
+                        <div data-action="hs-detail" data-index="${idx}" class="cursor-pointer group">
+                            <div class="flex items-center justify-between text-xs mb-1">
+                                <span class="font-bold text-slate-800 group-hover:text-teal-700 transition-colors">${hs.label}</span>
+                                <span class="text-[11px] font-bold text-teal-700">Müfredat Detayı →</span>
+                            </div>
+                            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-emerald-600 to-teal-500 rounded-full" style="width: ${hs.pct}%"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-0.5">${hs.detail}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function buildCertificateBarsHTML() {
+            const list = dashboardData.academicData.certificates;
+            const maxVal = Math.max(...list.map(i => i.count));
+            return `
+                <div class="space-y-3">
+                    ${list.map((cert, idx) => {
+                        const pct = Math.round((cert.count / maxVal) * 100);
+                        return `
+                            <div data-action="cert-detail" data-index="${idx}" class="cursor-pointer group">
+                                <div class="flex items-center justify-between text-xs mb-1">
+                                    <span class="font-bold text-slate-800 group-hover:text-indigo-700 transition-colors">${cert.label}</span>
+                                    <span class="font-extrabold text-navy-950">${cert.count} ${cert.unit}</span>
+                                </div>
+                                <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                                    <div class="h-full ${cert.color} rounded-full" style="width: ${pct}%"></div>
+                                </div>
+                                <p class="text-[11px] text-slate-500 mt-0.5">${cert.detail}</p>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderOverviewTab() {
+            const latestStartupCount = dashboardData.ecosystem.growthPoints[dashboardData.ecosystem.growthPoints.length - 1].value;
+            return `
+                <div class="rounded-2xl bg-gradient-to-r from-navy-950 via-navy-900 to-teal-950 text-white p-6 sm:p-8 shadow-lg border border-slate-800">
+                    <span class="px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30 text-xs font-bold uppercase tracking-wider">
+                        2026 Yılı Herkes İçin Özet
+                    </span>
+                    <h2 class="text-xl sm:text-3xl font-extrabold mt-3 leading-tight">
+                        “Sohbet Eden Yapay Zekadan, İş Yapan Otonom Ajanlara Geçiş”
+                    </h2>
+                    <p class="text-slate-300 text-xs sm:text-base mt-2.5 max-w-4xl leading-relaxed">
+                        2026 yılı, yapay zekanın sadece sorulara cevap veren bir yardımcı olmaktan çıkıp iş süreçlerini baştan sona tamamlayan <strong class="text-teal-300">otonom ajanlara</strong> dönüştüğü ve Türkiye'de TBMM'den belediyelere, meslek liselerinden ${latestStartupCount} teknoloji girişimine kadar hayatın her alanına yayıldığı yıl oldu.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div data-tab-jump="3" class="interactive-card bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+                        <div class="flex items-center justify-between text-xs font-bold text-slate-400 uppercase">
+                            <span>Yerli AI Startup</span>
+                            <span class="text-teal-600 font-extrabold">Canlı Sayaç</span>
+                        </div>
+                        <div class="text-3xl font-extrabold text-navy-950 mt-2">${latestStartupCount}</div>
+                        <div class="text-xs text-emerald-600 font-semibold mt-1">500 eşiği aşıldı &amp; TTGV Çağrısı →</div>
+                    </div>
+
+                    <div data-tab-jump="4" class="interactive-card bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+                        <div class="flex items-center justify-between text-xs font-bold text-slate-400 uppercase">
+                            <span>2030 Altyapı Hedefi</span>
+                            <span class="text-blue-600 font-extrabold">Eylem Planı</span>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-navy-950 mt-2">$10 Milyar</div>
+                        <div class="text-xs text-blue-600 font-semibold mt-1">1 GW Veri Merkezi • İncele →</div>
+                    </div>
+
+                    <div data-tab-jump="4" class="interactive-card bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+                        <div class="flex items-center justify-between text-xs font-bold text-slate-400 uppercase">
+                            <span>Eğitim &amp; Akademi</span>
+                            <span class="text-indigo-600 font-extrabold">Lise + Üni</span>
+                        </div>
+                        <div class="text-3xl font-extrabold text-navy-950 mt-2">132 Bölüm</div>
+                        <div class="text-xs text-indigo-600 font-semibold mt-1">71 Lisans, 61 Ön Lisans + MEB →</div>
+                    </div>
+
+                    <div data-tab-jump="4" class="interactive-card bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+                        <div class="flex items-center justify-between text-xs font-bold text-slate-400 uppercase">
+                            <span>TBMM Komisyon Raporu</span>
+                            <span class="text-amber-600 font-extrabold">Mart 2026</span>
+                        </div>
+                        <div class="text-3xl font-extrabold text-navy-950 mt-2">100 Öneri</div>
+                        <div class="text-xs text-amber-700 font-semibold mt-1">900 Sayfa + Muhalefet Şerhleri →</div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm sm:text-base font-extrabold text-navy-950">Başlamadan Önce: Sık Geçen 5 Kavramın Sade Anlamı</h3>
+                        <span class="text-[11px] font-semibold text-teal-700">Teknik jargonsuz hızlı rehber</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        ${dashboardData.glossary.map(g => `
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <div class="text-xs font-extrabold text-teal-800">${g.term}</div>
+                                <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${g.plain}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-base font-extrabold text-navy-950 mb-3">2026 Yılı Çeyreklik Dönüm Noktaları (Detay için kartlara tıklayın)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        ${dashboardData.quarters.map((q, idx) => `
+                            <div data-action="quarter" data-index="${idx}" class="interactive-card bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block px-2.5 py-1 rounded-md bg-navy-950 text-teal-300 text-xs font-bold">${q.q}</span>
+                                    <h4 class="font-bold text-navy-950 text-sm mt-3">${q.title}</h4>
+                                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">${q.summary}</p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-bold text-teal-600 flex items-center justify-between">
+                                    <span>Dönem Sonuçlarını Aç</span>
+                                    ${icons.arrowRight}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderReportsTab() {
+            return `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h2 class="text-lg font-extrabold text-navy-950">Karar Vericiler İçin 2026 Trendleri (2x2 Matris)</h2>
+                                <p class="text-xs text-slate-500">Baloncukların üzerine gelerek X/Y puanlarını görün; <strong>tıklayarak</strong> uygulama detaylarını açın.</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 text-xs font-bold self-start">
+                                12 Trend
+                            </span>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-xl p-2 sm:p-3 border border-slate-200">
+                            ${buildTrendMatrixSVG()}
+                        </div>
+
+                        <div class="mt-4">
+                            <span class="text-[11px] font-bold uppercase text-slate-400 block mb-2">Hızlı İnceleme (Tıklanabilir Trendler):</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${dashboardData.trends12.map((t, i) => `
+                                    <button type="button" data-action="trend" data-index="${i}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-700 text-[11px] font-semibold transition-colors cursor-pointer">
+                                        ${t.shortLabel}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base font-extrabold text-navy-950">2026 Kritik Rapor Analizleri (${dashboardData.reports.length})</h3>
+                            <span class="text-xs text-teal-700 font-semibold">Otomatik güncellenir</span>
+                        </div>
+
+                        ${dashboardData.reports.map((rep, idx) => `
+                            <div data-action="report" data-index="${idx}" class="interactive-card bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-2.5">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <span class="text-[11px] font-bold uppercase text-teal-700">${rep.tag}</span>
+                                    <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">${rep.highlight}</span>
+                                </div>
+                                <h4 class="text-base font-extrabold text-navy-950">${rep.title}</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed">${rep.summary}</p>
+                                <div class="pt-2 border-t border-slate-100 text-xs font-bold text-navy-800 flex items-center justify-between">
+                                    <span>Kriterleri, Riskleri ve Detayları İncele</span>
+                                    ${icons.arrowRight}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderEventsTab() {
+            return `
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-navy-950">2026 Etkinlik, Çalıştay, Kongre ve Zirve Sonuç Raporları</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Türkiye genelinde düzenlenen yapay zeka zirveleri, üniversite kongreleri, çalıştaylar ve yarışmalar otomatik eklenir.</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200 text-xs font-bold self-start">
+                            ${dashboardData.events.length} Etkinlik &amp; Çalıştay
+                        </span>
+                    </div>
+
+                    <div class="mt-6 relative border-l-2 border-teal-500/40 ml-3 sm:ml-5 space-y-5">
+                        ${dashboardData.events.map((ev, idx) => `
+                            <div class="relative pl-6 sm:pl-8">
+                                <span class="absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-teal-600 border-2 border-white shadow"></span>
+                                <div data-action="event" data-index="${idx}" class="interactive-card bg-slate-50/80 hover:bg-white rounded-xl p-4 sm:p-5 border border-slate-200">
+                                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="text-xs font-extrabold text-teal-700">${ev.date}</span>
+                                            ${ev.organizerType ? `<span class="px-2 py-0.5 rounded bg-teal-50 text-teal-900 border border-teal-200 text-[10px] font-bold">${ev.organizerType}</span>` : ''}
+                                        </div>
+                                        <span class="px-2.5 py-0.5 rounded-md bg-navy-950 text-white text-[11px] font-semibold">${ev.tag}</span>
+                                    </div>
+                                    <h3 class="text-base font-extrabold text-navy-950 mt-1.5">${ev.title}</h3>
+                                    <p class="text-xs sm:text-sm text-slate-700 mt-1.5 font-medium">${ev.outcomeSummary}</p>
+                                    <div class="mt-3 text-xs font-bold text-teal-700 flex items-center gap-1">
+                                        <span>Somut Sonuç Raporunu Aç</span>
+                                        ${icons.arrowRight}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderEcosystemTab() {
+            const latestCount = dashboardData.ecosystem.growthPoints[dashboardData.ecosystem.growthPoints.length - 1].value;
+            return `
+                <div class="space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h2 class="text-base sm:text-lg font-extrabold text-navy-950">Türkiye Yapay Zeka Startup Büyümesi</h2>
+                                    <p class="text-xs text-slate-500">Yeni harita güncellemeleri otomatik olarak grafiğe eklenir</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-extrabold text-sm">
+                                    ${latestCount} Startup
+                                </span>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+                                ${buildGrowthSVG()}
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <h2 class="text-base sm:text-lg font-extrabold text-navy-950">Dikey Dağılım (+43 Girişim)</h2>
+                                    <p class="text-xs text-slate-500"><strong>"Diğer Dikeyler (15 Girişim)"</strong> dilimine tıklayarak alt kırılımı görün.</p>
+                                </div>
+                                <button type="button" data-action="toggle-other" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors self-start cursor-pointer ${
+                                    showOtherVerticals ? 'bg-navy-950 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300'
+                                }">
+                                    ${showOtherVerticals ? '← Ana Dağılıma Dön' : 'Diğer 15 Firmayı Göster'}
+                                </button>
+                            </div>
+
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                                ${buildDonutSVG()}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-indigo-700">Bilim, Akademi &amp; Teknopark Ar-Ge Ekosistemi</span>
+                                <h3 class="text-base sm:text-lg font-extrabold text-navy-950">Araştırma Enstitüleri, Atıf Lideri Akademisyenler &amp; Uluslararası/Teknopark Ar-Ge</h3>
+                            </div>
+                            <span class="text-xs font-semibold text-teal-700">OpenAlex Açık Veri ile Güncel</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${dashboardData.academicData.institutesAndAcademics.map((item, idx) => `
+                                <div data-action="rnd-detail" data-index="${idx}" class="interactive-card p-4 rounded-xl bg-slate-50/80 hover:bg-white border border-slate-200 flex flex-col justify-between space-y-2.5">
+                                    <div>
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-[11px] font-bold text-indigo-700 uppercase">${item.category}</span>
+                                            <span class="px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200 text-indigo-900 text-[10px] font-bold">${item.badge}</span>
+                                        </div>
+                                        <h4 class="text-sm sm:text-base font-extrabold text-navy-950 mt-1.5">${item.title}</h4>
+                                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.summary}</p>
+                                    </div>
+                                    <div class="pt-2 border-t border-slate-200/70 text-xs font-bold text-teal-700 flex items-center justify-between">
+                                        <span>Detayları ve Güncel Yayınları Aç</span>
+                                        ${icons.arrowRight}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-amber-700">Küresel Başarı Hikayeleri • Unicorn &amp; Exit</span>
+                                <h3 class="text-base sm:text-lg font-extrabold text-navy-950">Yerli Unicornlar, Stratejik Exit Yapan ve Ölçeklenen AI Firmalarımız</h3>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            ${dashboardData.academicData.scaleupsAndExits.map((firm, idx) => `
+                                <div data-action="scaleup-detail" data-index="${idx}" class="interactive-card p-4 rounded-xl bg-slate-50/80 hover:bg-white border border-slate-200 flex flex-col justify-between space-y-3">
+                                    <div>
+                                        <span class="inline-block px-2 py-0.5 rounded border text-[10px] font-extrabold ${firm.badgeColor}">${firm.status}</span>
+                                        <h4 class="text-base font-extrabold text-navy-950 mt-2">${firm.name}</h4>
+                                        <div class="text-[11px] font-semibold text-teal-700 mt-0.5">${firm.vertical}</div>
+                                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">${firm.summary}</p>
+                                    </div>
+                                    <div class="pt-2 border-t border-slate-200/70 text-xs font-bold text-navy-800 flex items-center justify-between">
+                                        <span>Başarı Hikayesini Aç</span>
+                                        ${icons.arrowRight}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPublicTab() {
+            return `
+                <div class="space-y-6">
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-teal-700">Ulusal Strateji, Buluşlar &amp; Veri Koruma</span>
+                                <h2 class="text-base sm:text-lg font-extrabold text-navy-950">Kamu Politikaları, Buluşlar, Üniversite Ar-Ge ve Mevzuat (${dashboardData.publicPolicies.length})</h2>
+                            </div>
+                            <span class="text-xs font-semibold text-teal-700">Otomatik güncellenir</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            ${dashboardData.publicPolicies.map((pol, idx) => `
+                                <div data-action="policy" data-index="${idx}" class="interactive-card p-4 rounded-xl bg-slate-50/80 hover:bg-white border border-slate-200 flex flex-col justify-between space-y-3">
+                                    <div>
+                                        <span class="text-[10px] font-extrabold uppercase text-teal-700">${pol.tag}</span>
+                                        <h3 class="text-sm sm:text-base font-extrabold text-navy-950 mt-1">${pol.title}</h3>
+                                        <div class="text-[11px] font-semibold text-slate-500 mt-0.5">${pol.actor}</div>
+                                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">${pol.summary}</p>
+                                    </div>
+                                    <div class="pt-2 border-t border-slate-200/70 text-xs font-bold text-navy-800 flex items-center justify-between">
+                                        <span>Detayı İncele</span>
+                                        ${icons.arrowRight}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-amber-700">Yasama Gündemi • Meclis Komisyonu &amp; Muhalefet Şerhleri</span>
+                                <h3 class="text-base sm:text-lg font-extrabold text-navy-950">TBMM Yapay Zeka Komisyonu, Kanun Teklifleri ve Muhalefet Önerileri</h3>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${dashboardData.tbmmItems.map((item, idx) => `
+                                <div data-action="tbmm" data-index="${idx}" class="interactive-card p-4 rounded-xl bg-slate-50/80 hover:bg-white border border-slate-200 flex flex-col justify-between space-y-2.5">
+                                    <div>
+                                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                                            <span class="px-2 py-0.5 rounded bg-navy-950 text-teal-300 text-[10px] font-bold">${item.code}</span>
+                                            <span class="text-[11px] text-slate-500 font-medium">${item.date}</span>
+                                        </div>
+                                        <h4 class="text-sm sm:text-base font-extrabold text-navy-950 mt-2">${item.title}</h4>
+                                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.summary}</p>
+                                    </div>
+                                    <div class="pt-2 border-t border-slate-200/70 text-xs font-bold text-teal-700 flex items-center justify-between">
+                                        <span>Teklif İçeriği ve Muhalefet Görüşlerini Aç</span>
+                                        ${icons.arrowRight}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-blue-700">Yerel Yönetimler &amp; Akıllı Şehirler</span>
+                                <h3 class="text-base sm:text-lg font-extrabold text-navy-950">Büyükşehir Belediyelerinin Yapay Zeka Uygulamaları</h3>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${dashboardData.municipalities.map((m, idx) => `
+                                <div data-action="muni" data-index="${idx}" class="interactive-card p-4 rounded-xl bg-slate-50/80 hover:bg-white border border-slate-200 flex flex-col justify-between space-y-3">
+                                    <div>
+                                        <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-bold">${m.tag}</span>
+                                        <div class="text-xs font-bold text-teal-700 mt-2">${m.city}</div>
+                                        <h4 class="text-sm sm:text-base font-extrabold text-navy-950 mt-0.5">${m.project}</h4>
+                                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${m.summary}</p>
+                                    </div>
+                                    <div class="pt-2 border-t border-slate-200/70 text-xs font-bold text-navy-800 flex items-center justify-between">
+                                        <span>Uygulama Detayını Aç</span>
+                                        ${icons.arrowRight}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
+                            <div>
+                                <span class="text-[10px] font-extrabold uppercase text-navy-800 bg-slate-100 px-2 py-0.5 rounded">Grafik A • Yükseköğretim</span>
+                                <h3 class="text-sm sm:text-base font-extrabold text-navy-950 mt-1.5">YÖK 2026 YKS (71 Lisans + 61 Ön Lisans)</h3>
+                            </div>
+                            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg text-xs">
+                                <button type="button" data-action="acad-view" data-mode="program" class="flex-1 py-1.5 rounded-md font-bold cursor-pointer ${academicViewMode === 'program' ? 'bg-navy-950 text-white' : 'text-slate-600'}">
+                                    Bölümlere Göre
+                                </button>
+                                <button type="button" data-action="acad-view" data-mode="city" class="flex-1 py-1.5 rounded-md font-bold cursor-pointer ${academicViewMode === 'city' ? 'bg-navy-950 text-white' : 'text-slate-600'}">
+                                    İllere Göre
+                                </button>
+                            </div>
+                            ${buildAcademicBarsHTML()}
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
+                            <div>
+                                <span class="text-[10px] font-extrabold uppercase text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">Grafik B • Ortaöğretim</span>
+                                <h3 class="text-sm sm:text-base font-extrabold text-navy-950 mt-1.5">MEB Mesleki ve Teknik Anadolu Liseleri</h3>
+                            </div>
+                            ${buildHighSchoolBarsHTML()}
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
+                            <div>
+                                <span class="text-[10px] font-extrabold uppercase text-indigo-800 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded">Grafik C • Yaşam Boyu Öğrenme</span>
+                                <h3 class="text-sm sm:text-base font-extrabold text-navy-950 mt-1.5">Sertifika Programları &amp; 42 Türkiye</h3>
+                            </div>
+                            ${buildCertificateBarsHTML()}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCasesTab() {
+            return `
+                <div class="space-y-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-navy-950">Kurumsal Dönüşüm ve Gerçek Sektör İyi Uygulamaları (${dashboardData.cases.length})</h2>
+                        <p class="text-xs text-slate-500">Her kartta <strong>Sorun → Çözüm → Sonuç</strong> özetini görün; yeni kurumsal vakalar otomatik olarak en üste eklenir.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        ${dashboardData.cases.map((c, idx) => `
+                            <div data-action="case" data-index="${idx}" class="interactive-card bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between space-y-4">
+                                <div>
+                                    <span class="px-2.5 py-1 rounded-md bg-teal-50 text-teal-800 border border-teal-200 text-[11px] font-bold">${c.sector}</span>
+                                    <h3 class="text-base font-extrabold text-navy-950 mt-3">${c.title}</h3>
+                                </div>
+
+                                <div class="space-y-2 text-xs">
+                                    <div class="p-2.5 rounded-lg bg-rose-50/70 border border-rose-200/80">
+                                        <span class="font-bold text-rose-800 block">1. Sorun Tespiti:</span>
+                                        <span class="text-slate-700">${c.problem}</span>
+                                    </div>
+                                    <div class="p-2.5 rounded-lg bg-blue-50/70 border border-blue-200/80">
+                                        <span class="font-bold text-blue-800 block">2. Ne Yapıldı:</span>
+                                        <span class="text-slate-700">${c.solution}</span>
+                                    </div>
+                                    <div class="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200/80">
+                                        <span class="font-bold text-emerald-800 block">3. Sonuç / Kazanım:</span>
+                                        <span class="text-slate-800 font-semibold">${c.gain}</span>
+                                    </div>
+                                </div>
+
+                                <div class="pt-2 border-t border-slate-100 text-xs font-bold text-teal-700 flex items-center justify-between">
+                                    <span>Püf Noktaları &amp; Detaylar</span>
+                                    ${icons.arrowRight}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderGlobalTab() {
+            return `
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-6">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-navy-950">2026 Küresel Teknoloji Mimarisi, Modeller, Altyapı &amp; M&amp;A</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Küresel açık kaynaklardan gelen yeni gelişmeler içeriğine göre ilgili katmanın en üstüne otomatik yerleştirilir.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        ${dashboardData.globalLayers.map((layer, lIdx) => `
+                            <div class="rounded-2xl border-2 ${layer.color} p-5">
+                                <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
+                                    <h3 class="text-sm sm:text-base font-extrabold text-navy-950">${layer.layer}</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-navy-950 text-white text-[11px] font-bold">${layer.badge} (${layer.items.length})</span>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    ${layer.items.map((item, iIdx) => `
+                                        <div data-action="global" data-layer="${lIdx}" data-index="${iIdx}" class="interactive-card bg-white p-3.5 rounded-xl border border-slate-200 flex items-start justify-between gap-3">
+                                            <div>
+                                                <h4 class="text-xs sm:text-sm font-bold text-navy-950">${item.title}</h4>
+                                                <p class="text-xs text-slate-600 mt-1">${item.short}</p>
+                                            </div>
+                                            <span class="text-teal-600 mt-1">${icons.arrowRight}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStrategyTab() {
+            return `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col items-center justify-between">
+                        <div class="text-center">
+                            <span class="text-[11px] font-bold uppercase text-teal-700">Organizasyonel Paradigma</span>
+                            <h2 class="text-lg font-extrabold text-navy-950 mt-0.5">Yeni Çalışma Üçgeni</h2>
+                            <p class="text-xs text-slate-500 mt-1">Geleceğin iş gücü üç temel aktörün orkestrasyonuna dayanıyor</p>
+                        </div>
+
+                        <div class="my-4 w-full max-w-xs">
+                            <svg viewBox="0 0 320 265" class="w-full h-auto select-none">
+                                <polygon points="160,38 48,220 272,220" fill="rgba(13, 148, 136, 0.1)" stroke="#0D9488" stroke-width="2.5" stroke-dasharray="6 4"/>
+                                <text x="160" y="150" text-anchor="middle" fill="#0F1E38" font-size="12" font-weight="800">HİBRİT İŞ GÜCÜ</text>
+                                <text x="160" y="166" text-anchor="middle" fill="#0D9488" font-size="10" font-weight="600">Orkestrasyon &amp; Etik</text>
+                                <circle cx="160" cy="38" r="28" fill="#0F1E38" stroke="#0D9488" stroke-width="2.5"/>
+                                <text x="160" y="42" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">İNSAN</text>
+                                <text x="160" y="78" text-anchor="middle" fill="#475569" font-size="9" font-weight="600">Strateji &amp; Denetim</text>
+                                <circle cx="48" cy="220" r="28" fill="#0F1E38" stroke="#0284C7" stroke-width="2.5"/>
+                                <text x="48" y="217" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">YZ AJANI</text>
+                                <text x="48" y="229" text-anchor="middle" fill="#38BDF8" font-size="8">Dijital Süreç</text>
+                                <circle cx="272" cy="220" r="28" fill="#0F1E38" stroke="#14B8A6" stroke-width="2.5"/>
+                                <text x="272" y="217" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">ROBOT</text>
+                                <text x="272" y="229" text-anchor="middle" fill="#2DD4BF" font-size="8">Fiziksel Saha</text>
+                            </svg>
+                        </div>
+
+                        <div class="w-full bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-slate-700 text-center">
+                            “İnsan etik çerçeveyi çizer; dijital ajanlar bilgi süreçlerini, fiziksel robotlar ise saha operasyonlarını yürütür.”
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base sm:text-lg font-extrabold text-navy-950">Düşünce Liderliği, Bültenler ve Makaleler (${dashboardData.articles.length})</h3>
+                            <span class="text-xs text-teal-700 font-semibold">Otomatik güncellenir</span>
+                        </div>
+
+                        ${dashboardData.articles.map((art, idx) => `
+                            <div data-action="article" data-index="${idx}" class="interactive-card bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[11px] font-bold">${art.tag}</span>
+                                    <span class="text-[11px] text-slate-400">${art.author}</span>
+                                </div>
+                                <h4 class="text-base font-extrabold text-navy-950">${art.title}</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${art.summary}</p>
+                                <div class="pt-2 border-t border-slate-100 text-xs font-bold text-teal-700 flex items-center justify-between">
+                                    <span>Makale / Bülten İçeriğini Aç</span>
+                                    ${icons.arrowRight}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderViewport() {
+            const vp = document.getElementById('mainViewport');
+            if (!vp) return;
+            let html = '';
+
+            if (currentTab === 0) html = renderOverviewTab();
+            else if (currentTab === 1) html = renderReportsTab();
+            else if (currentTab === 2) html = renderEventsTab();
+            else if (currentTab === 3) html = renderEcosystemTab();
+            else if (currentTab === 4) html = renderPublicTab();
+            else if (currentTab === 5) html = renderCasesTab();
+            else if (currentTab === 6) html = renderGlobalTab();
+            else if (currentTab === 7) html = renderStrategyTab();
+
+            vp.innerHTML = `<div class="fade-in space-y-6">${html}</div>`;
+        }
+
+        document.addEventListener('click', (e) => {
+            try {
+                const tabBtn = e.target.closest('[data-tab-id]');
+                if (tabBtn) {
+                    switchTab(tabBtn.getAttribute('data-tab-id'));
+                    return;
+                }
+
+                const jumpCard = e.target.closest('[data-tab-jump]');
+                if (jumpCard) {
+                    switchTab(jumpCard.getAttribute('data-tab-jump'));
+                    return;
+                }
+
+                const actionEl = e.target.closest('[data-action]');
+                if (actionEl) {
+                    const action = actionEl.getAttribute('data-action');
+                    const idx = Number(actionEl.getAttribute('data-index'));
+
+                    if (action === 'quarter') {
+                        const q = dashboardData.quarters[idx];
+                        openDrawer(q.badge, q.title, q.q, q.detailHtml, q.source);
+                    } else if (action === 'trend') {
+                        const t = dashboardData.trends12[idx];
+                        openDrawer("2026 Karar Verici Trend Analizi", t.name, t.quadrant, t.detailHtml, "TRAI Karar Vericiler İçin 2026 YZ Trendleri");
+                    } else if (action === 'report') {
+                        const r = dashboardData.reports[idx];
+                        openDrawer("Araştırma & Endeks Analizi", r.title, r.tag, r.detailHtml, r.tag);
+                    } else if (action === 'event') {
+                        const ev = dashboardData.events[idx];
+                        openDrawer(ev.tag, ev.title, ev.date, ev.detailHtml, ev.organizerType || "Etkinlik & Çalıştay Çıktıları");
+                    } else if (action === 'toggle-other') {
+                        showOtherVerticals = !showOtherVerticals;
+                        hideTooltip();
+                        renderViewport();
+                    } else if (action === 'main-vertical') {
+                        const item = dashboardData.ecosystem.mainVerticals[idx];
+                        openDrawer("Girişim Ekosistemi Dikey Analizi", item.label, `Ekim 2026 Güncellemesi: ${item.count} Yeni Startup`, `<p class="text-sm">${item.desc}</p>`, "TRAI Girişim Haritası");
+                    } else if (action === 'sub-vertical') {
+                        const sub = dashboardData.ecosystem.otherSubVerticals[idx];
+                        openDrawer("Diğer Dikeyler Alt Kırılımı", sub.label, `${sub.count} Yeni Girişim`, `<p class="text-sm">${sub.detail}</p>`, "TRAI Girişim Haritası");
+                    } else if (action === 'policy') {
+                        const p = dashboardData.publicPolicies[idx];
+                        openDrawer("Mevzuat, Buluş & Kamu Politikası", p.title, p.actor, p.detailHtml, p.tag);
+                    } else if (action === 'tbmm') {
+                        const item = dashboardData.tbmmItems[idx];
+                        openDrawer("TBMM Yasama & Komisyon Dosyası", item.title, item.date, item.detailHtml, item.code);
+                    } else if (action === 'muni') {
+                        const m = dashboardData.municipalities[idx];
+                        openDrawer("Yerel Yönetimler & Akıllı Şehir", m.project, m.city, m.detailHtml, m.tag);
+                    } else if (action === 'hs-detail') {
+                        const hs = dashboardData.academicData.highSchools[idx];
+                        openDrawer("MEB Mesleki ve Teknik Eğitim", hs.label, "Mesleki ve Teknik Anadolu Liseleri", `<p class="text-sm">${hs.detail}</p>`, "MEB Mesleki Eğitim Müfredatı");
+                    } else if (action === 'cert-detail') {
+                        const cert = dashboardData.academicData.certificates[idx];
+                        openDrawer("Sertifika & Yetkinlik Programı", cert.label, `${cert.count} ${cert.unit}`, `<p class="text-sm">${cert.detail}</p>`, "BTK Akademi, 42 Türkiye, Üniversite SEM & Belediyeler");
+                    } else if (action === 'scaleup-detail') {
+                        const firm = dashboardData.academicData.scaleupsAndExits[idx];
+                        openDrawer(firm.status, firm.name, firm.vertical, firm.detailHtml, "Türkiye Girişim Ekosistemi Başarı Hikayeleri");
+                    } else if (action === 'rnd-detail') {
+                        const rnd = dashboardData.academicData.institutesAndAcademics[idx];
+                        openDrawer(rnd.category, rnd.title, rnd.badge, rnd.detailHtml, "OpenAlex, YÖK, TÜBİTAK & AB CORDIS Açık Verileri");
+                    } else if (action === 'acad-view') {
+                        academicViewMode = actionEl.getAttribute('data-mode');
+                        renderViewport();
+                    } else if (action === 'case') {
+                        const c = dashboardData.cases[idx];
+                        openDrawer("Sektörel İyi Uygulama & Dersler", c.title, c.sector, c.detailHtml, "Kurumsal Vaka Analizleri");
+                    } else if (action === 'global') {
+                        const lIdx = Number(actionEl.getAttribute('data-layer'));
+                        const layer = dashboardData.globalLayers[lIdx];
+                        const item = layer.items[idx];
+                        openDrawer(layer.badge, item.title, layer.layer, item.detailHtml, "Küresel Teknoloji & Açık Kaynak Akışı");
+                    } else if (action === 'article') {
+                        const art = dashboardData.articles[idx];
+                        openDrawer(art.tag, art.title, art.author, art.detailHtml, "Strateji, Etik & Bülten Seçkisi");
+                    }
+                    return;
+                }
+
+                if (e.target.id === 'detailDrawerBackdrop' || e.target.closest('#drawerCloseTopBtn') || e.target.closest('#drawerCloseBottomBtn')) {
+                    closeDrawer();
+                }
+            } catch (err) {
+                console.error("Etkileşim hatası:", err);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeDrawer();
+        });
+
+        async function initApp() {
+            try {
+                await loadDynamicUpdates();
+                renderTabs();
+                renderViewport();
+            } catch (err) {
+                console.error("Başlatma hatası:", err);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
