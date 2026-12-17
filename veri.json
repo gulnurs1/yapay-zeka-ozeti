@@ -1,7 +1,15 @@
 {
-  "sonGuncelleme": "17.12.2026 02:46",
+  "sonGuncelleme": "17.12.2026 08:57",
   "yeniEklenenler": {
     "reports": [
+      {
+        "title": "AÇÜ Fizik, Yapay Zekâ Alanında Üniversite Birincisi Oldu - Gündem Artvin",
+        "summary": "AÇÜ Fizik, Yapay Zekâ Alanında Üniversite Birincisi Oldu &nbsp;&nbsp; Gündem Artvin",
+        "tag": "Rapor & Araştırma • 17.12.2026",
+        "source": "Gündem Artvin",
+        "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQTHZ2eUZiQjI0c1laRDBlUDhYSjdVY014azFUbExMb3plT0RtbmJZNm96Qk50RnZsVWxhLUxYZC1IWHRhTUdHOVI2VHViWkVGTDNkdTFzc3AwR1NYZmgtd0lzSmxuYlVaSHR0MjVtWURqZFNFUTRDc196QkpuLXBlaXpiZDBtSjgwdHVteg?oc=5",
+        "date": "17.12.2026"
+      },
       {
         "title": "The World Has Changed: Insights From The New AI100 Report - Stanford HAI",
         "summary": "The World Has Changed: Insights From The New AI100 Report &nbsp;&nbsp; Stanford HAI",
@@ -1119,6 +1127,46 @@
     ],
     "publicPolicies": [
       {
+        "title": "Eğitimciler için yapay zeka uygulamalarının yeteneklerini geliştirme. - Vietnam.vn",
+        "summary": "Eğitimciler için yapay zeka uygulamalarının yeteneklerini geliştirme. &nbsp;&nbsp; Vietnam.vn",
+        "tag": "Eğitim & Müfredat • 17.12.2026",
+        "source": "Vietnam.vn",
+        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZlJ3Z0JpWUF4eHR6bExBaS1lZDZYVDJjOFJhYjRtMGc4VlQ2c0dvUGN1NWptNUF2RjRoSUxMTG1CTlVrOXloMm9nZzRqejJ0c2RhSGVrMUNodklNSkVLbWVKR2JQYVp2RmprMXlxeG1SazBxMEpZOVBZN2UtQUVfQ3pB?oc=5",
+        "date": "17.12.2026"
+      },
+      {
+        "title": "Kaliforniya'daki deneme başarılı olursa 911'e yapay zeka bakacak - Şarkul Avsat Türkçe",
+        "summary": "Kaliforniya'daki deneme başarılı olursa 911'e yapay zeka bakacak &nbsp;&nbsp; Şarkul Avsat Türkçe",
+        "tag": "Kamu & Hukuk • 17.12.2026",
+        "source": "Şarkul Avsat Türkçe",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPbXFNQWRoUHVlcVd6VUF3cXRJNGlMVThva1MxRlRNRUtzY0l6YnY3RnNYVHVpNTdyeWQ2QTZidlFOVlJpX1g2aVBJMWs0bDhPMlM5MlQtbTJtQ195SXJqd0U5WWljTDVTQ3BVa2p2d2dOMC15Q0dKT0lmQ0g3Q3BQeW5PaGNtLVRMRDFIR24ybnFRZ1pzcjZPNmd0OXhCYkhTSm1LVzVfamRvSUNaY2NrcWpveFotWFZkVzRGb19DbVJuNHptQkJj?oc=5",
+        "date": "17.12.2026"
+      },
+      {
+        "title": "2027'de yapay zeka destekli batarya teknolojilerine odaklanacak - Platin Dergisi",
+        "summary": "2027'de yapay zeka destekli batarya teknolojilerine odaklanacak &nbsp;&nbsp; Platin Dergisi",
+        "tag": "Buluş & Üniversite Ar-Ge • 17.12.2026",
+        "source": "Platin Dergisi",
+        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNakhkenIyYkJLeU00ODhQZmdWQkVPdjZrNURtRDZydG41czVneU10R1BpRFM2ZG1ZOXdsOGthTE5RNEZXV2RRQ3NnWFFmOG1NUnVOTnRnenZ6TlRITkllZnl2OEc3cENoMEx3M0VQLUwtSndtT3FKcGR0VUZEcjFFNUw2WUNQTEowTmgzUXUzRF9BcGtCbVlEaGdWOUdiVXhYY3c5d3hMU0w5aU1pT1E?oc=5",
+        "date": "17.12.2026"
+      },
+      {
+        "title": "MANİSA SANAYİSİNDE YENİ DÖNEMİN ŞİFRESİ: YAPAY ZEKA - Manisa Denge",
+        "summary": "MANİSA SANAYİSİNDE YENİ DÖNEMİN ŞİFRESİ: YAPAY ZEKA &nbsp;&nbsp; Manisa Denge",
+        "tag": "Buluş & Üniversite Ar-Ge • 17.12.2026",
+        "source": "Manisa Denge",
+        "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZkJ6ZS1WSDRTUVFUSXVfVGFPcVNPZjE3c2VyTGhfenh1SEEweGJWOEt5N1Zsb2h3dEJ5ZmgtcHlqNXFpckV6ZEhOcGNNQ25BTFZxNUhYeEE3V1U4TWNZdjhCY0ptdXc4N2daSzcwbXlCV01GUUlvZ0xFYWFTaWN5UlV5Q1o3enZ2VWRkVTFYNA?oc=5",
+        "date": "17.12.2026"
+      },
+      {
+        "title": "Manisa sanayisinde yapay zeka ve dijital dönüşüm dönemi İhlas Haber Ajansı - İhlas Haber Ajansı",
+        "summary": "Manisa sanayisinde yapay zeka ve dijital dönüşüm dönemi İhlas Haber Ajansı &nbsp;&nbsp; İhlas Haber Ajansı",
+        "tag": "Buluş & Üniversite Ar-Ge • 17.12.2026",
+        "source": "İhlas Haber Ajansı",
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZ1dlZ2lfTWJvQS01c3pXclZCNzIzUk83TW9ncmQ2VlpZZXpodEZMb3pyemNLYU96Y1FFNTBwTHFBZkFaWUYxN3JsOWtqN19KQ1RYUGlCY29BeHZPU1VyX1N3VDh0a1QySDNleGM5OF9sV1NmaHBLSzdSblctRDVLNENwLUo5cHJMdjk4c2xteDNORWk5QktJS1psQ0xkbUZjRzlhV3dIb1M?oc=5",
+        "date": "17.12.2026"
+      },
+      {
         "title": "MEB’den Yapay Zekâ Destekli Mevzuat Asistanı - Cesur ve Tarafsız Haber",
         "summary": "MEB’den Yapay Zekâ Destekli Mevzuat Asistanı &nbsp;&nbsp; Cesur ve Tarafsız Haber",
         "tag": "Eğitim & Müfredat • 17.12.2026",
@@ -1985,6 +2033,15 @@
     ],
     "cases": [
       {
+        "sector": "Siemens",
+        "title": "Endüstriyel otomasyonda en önemli 7 eğilimi keşfedin - Siemens",
+        "problem": "Endüstriyel otomasyonda en önemli 7 eğilimi keşfedin &nbsp;&nbsp; Siemens",
+        "solution": "Endüstriyel otomasyonda en önemli 7 eğilimi keşfedin - Siemens",
+        "gain": "Operasyonel hız ve maliyet verimliliği sağlandı.",
+        "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9LRlRIYkFQMXRjRHloWGJ6OEduSUJMcVpSajUyUzB4ZTdiV19lSmluME9fYVcySGFSLXF6UDBRNFNYai0yQXBIQ0dmSkNhVlFybTBjdzBLVkYxdEVKM292Y1R3b2ZMUnJVeVdNWmgwcGZBTklTRUE?oc=5",
+        "date": "17.12.2026"
+      },
+      {
         "sector": "Gazete Alanya",
         "title": "Gençlerden %50 tasarruf sağlayan yapay zeka hamlesi - Gazete Alanya",
         "problem": "Gençlerden %50 tasarruf sağlayan yapay zeka hamlesi &nbsp;&nbsp; Gazete Alanya",
@@ -2175,6 +2232,30 @@
       }
     ],
     "globalLayers": [
+      {
+        "title": "Anthropic in talks for $17bn financing to purchase Nvidia AI chips - Business Standard",
+        "summary": "Anthropic in talks for $17bn financing to purchase Nvidia AI chips &nbsp;&nbsp; Business Standard",
+        "tag": "Altyapı & Standartlar • 17.12.2026",
+        "source": "Business Standard",
+        "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPV3lnOThLTjRfNGFGZllzcmVDOTRVRFQ2VjRrc1dWS0lzRkI4eklXd1RrLWhlYTNaV3RQRlBOeENjUy1vWDFOeFZkVlM0VHkzR3hmalFlLW9aYll5Mmw4ZWp5ZnVNdFRTaE0zbzBYX3hmT0R5YUdIOEhkU2J4Z2g0dThudmUxb3VELVF4aTBmcE1tNjM1NXc0UWh2bFdMajY0bndMdFJkZ01PNG1GNFJweXlqcFZyaVR2SGpsRm1jWk41ZG9ENEwweThWSGlsNW_SAdQBQVVfeXFMT0hadEZtam5XSGZSUGJ4VndvU2haNEk5aTFiTHkyT3k4SzJkalNXeVZ3YVdUV1FfcVJwelBWQUM0Wl9jNDVlbFdMUlhfa210c3lMejVmWEVOcXVobjVUOXhSTnVJTjREeURZanF5OU9Ddzl0Yk1JXzNNQWNGN2VDTmZsUTJsTmV6OVpxNDFIZl9wQ3p3Q2U3emRULTRnNG1lM1VxU0htdktldmxVaDVhMkF6T3o1dXlyVG9aRm42ZkVGdWo2VDhuQkI0QjVUOEc5RWpOdTc?oc=5",
+        "date": "17.12.2026"
+      },
+      {
+        "title": "Hitachi develops standard model for the \"Modular AI Data Center,\" supporting NVIDIA's latest-generation racks and enabling rapid deployment and flexible expansion - JCN Newswire",
+        "summary": "Hitachi develops standard model for the \"Modular AI Data Center,\" supporting NVIDIA's latest-generation racks and enabling rapid deployment and flexible expansion &nbsp;&nbsp; JCN Newswire",
+        "tag": "Altyapı & Standartlar • 17.12.2026",
+        "source": "JCN Newswire",
+        "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNekp0Tzh6cm9iNlVMb1FZNnFMN3JxZnRkMUFjcVRIeGQxRDA1Y0xzTkcyVE5pQzA5Mld2OE1fQUNnQmhhUHVTN2NKMHd0MUhGbkhVSGp2QU5PTG0wY1l3ZW5JLTdIRGN4enFhTXZrTjYzMjlleHdkVDdqN1cydlBKOHJaVkxMeGR0LVJLN0lBWFVyUjhtaWQzRHV2eHZDRWM0a21Jd0RJRTZoM3FjNTNvd2ZpbVZFbjBWZ2piOHNvakx6Mk9BQnNva0dLblh5bGdiNmVLblZyLThmZ1doV3l0TmtHQ1E?oc=5",
+        "date": "17.12.2026"
+      },
+      {
+        "title": "Why Anthropic’s $17 billion chip deal could be a game changer for Nvidia - Invezz",
+        "summary": "Why Anthropic’s $17 billion chip deal could be a game changer for Nvidia &nbsp;&nbsp; Invezz",
+        "tag": "Küresel M&A & Finans • 17.12.2026",
+        "source": "Invezz",
+        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOellPdTk1LVNvR2RiaDVZQnpQRUFpWVVnV01xbjBQaWZxNjlpZXhpbEs3SjJzUW95Y1pLNWdfWmtBY1NnTm5IWFplZzV5MEVuVm44VWRDY3R2VnpjY1pBU0h5WThOYXlRekNxdUFtXzJlaTZkZ3dhcWE0Q05oSlptNDJHYllKbEFOQVJTYU5LLWxWMEFubkxRQ0l3UmNoYTY4SVY5c2pJWnlSeXRfckU3RTBKTWYzQQ?oc=5",
+        "date": "17.12.2026"
+      },
       {
         "title": "Hitachi develops standard model for the \"Modular AI Data Center,\" supporting NVIDIA's latest-generation racks and enabling rapid deployment and flexible expansion - TradingView",
         "summary": "Hitachi develops standard model for the \"Modular AI Data Center,\" supporting NVIDIA's latest-generation racks and enabling rapid deployment and flexible expansion &nbsp;&nbsp; TradingView",
@@ -2818,6 +2899,14 @@
     ],
     "articles": [
       {
+        "title": "Google, beş dakikalık şarkı üreten müzik modeli Lyria 4'ü tanıttı",
+        "summary": "Google, Lyria 4 müzik modelini tanıttı. Model beş dakikaya kadar şarkı üretiyor, sözleri düzenliyor, vokali çeviriyor ve SynthID filigranı ekliyor.",
+        "tag": "Yapay Bülten • 17.12.2026",
+        "source": "Yapay Bülten",
+        "link": "https://yapaybulten.com/google-bes-dakikalik-sarki-ureten-muzik-modeli-lyria-4u-tanitti/",
+        "date": "17.12.2026"
+      },
+      {
         "title": "OpenAI, Mac için sesle çalışan bilgisayar ajanı Skydive'ı tanıttı",
         "summary": "OpenAI, ChatGPT Mac uygulamasına sesle yönetilen bilgisayar ajanı Skydive'ı ekledi. Şirkete göre önceki sisteme kıyasla 10 kattan fazla hızlı.",
         "tag": "Yapay Bülten • 16.12.2026",
@@ -3263,7 +3352,7 @@
   "guncelAkademikLiderler": [
     {
       "title": "GWTC-4.0: Methods for Identifying and Characterizing Gravitational-wave Transients",
-      "citations": 147,
+      "citations": 149,
       "authors": "Adrian Abac, I. Abouelfettouh, F. Acernese",
       "institutions": "Türkiye Üniversiteleri",
       "link": "https://openalex.org/W4417256931"
@@ -3286,15 +3375,15 @@
       "title": "Generative AI in Academic Writing: A Comparison of DeepSeek, Qwen, ChatGPT, Gemini, Llama, Mistral, and Gemma",
       "citations": 80,
       "authors": "Ömer Aydın, Enis Karaarslan, Fatih Safa Erenay",
-      "institutions": "Manisa Celal Bayar University, Muğla University",
+      "institutions": "Muğla University, Manisa Celal Bayar University",
       "link": "https://openalex.org/W4409480044"
     },
     {
-      "title": "Retrieval Augmented Time Series Forecasting",
-      "citations": 75,
-      "authors": "Kutay Tire, Ege Onur Taga, M. Emrullah Ildiz",
+      "title": "Prompt engineering in LLMs for automated unit test generation: A large-scale study",
+      "citations": 76,
+      "authors": "Wendkûuni C. Ouédraogo, Abdoul Kader Kaboré, Yinghua Li",
       "institutions": "Bilkent University",
-      "link": "https://openalex.org/W4404407089"
+      "link": "https://openalex.org/W7142196394"
     }
   ]
 }
