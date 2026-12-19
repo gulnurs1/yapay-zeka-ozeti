@@ -1,7 +1,15 @@
 {
-  "sonGuncelleme": "19.12.2026 18:54",
+  "sonGuncelleme": "19.12.2026 21:55",
   "yeniEklenenler": {
     "reports": [
+      {
+        "title": "OpenAI’dan çarpıcı araştırma: Geliştirdikleri yapay zekayı kendileri bile çözemedi - Dünya Gazetesi",
+        "summary": "OpenAI’dan çarpıcı araştırma: Geliştirdikleri yapay zekayı kendileri bile çözemedi &nbsp;&nbsp; Dünya Gazetesi",
+        "tag": "Rapor & Araştırma • 19.12.2026",
+        "source": "Dünya Gazetesi",
+        "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQNDFwZ1FUUlZRN0Y1U251dXVoNlVpZUo2TzFTd2VtdGVEdWVGTTl5RDB6R0FzcDcxUXFWUU80QlhUMnBYNUVldEhVTTB3WVRDVFAwN01xVjBXNFpxLU9hQ3NnVnlFRDhQbkZnMVpLejlQdEZHd0MyUmJieFQtZVNvMGh1TTI5V1NQT193Zko1MzB3bGhnNDVFLXR5c0x0QlB3MnN6ZjZzV005LTZXVUoxQTljNlJfZEs0STRxUjllYVJyek5IMDdub1RTckltV3Y0dEt4YVVwRDlHaWQzN0E?oc=5",
+        "date": "19.12.2026"
+      },
       {
         "title": "Amazon, Walmart among retailers pulling some AI toys. Here’s what the chatbots were suggesting - KTIV",
         "summary": "Amazon, Walmart among retailers pulling some AI toys. Here’s what the chatbots were suggesting &nbsp;&nbsp; KTIV",
@@ -1252,6 +1260,14 @@
       }
     ],
     "events": [
+      {
+        "title": "Pentagon yapay zeka için 50 milyar dolar istiyor - Orta Doğu Haber",
+        "summary": "Pentagon yapay zeka için 50 milyar dolar istiyor &nbsp;&nbsp; Orta Doğu Haber",
+        "tag": "Etkinlik & Çalıştay • 19.12.2026",
+        "source": "Orta Doğu Haber",
+        "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNNEFhOVFPSk9Ka21TZTcyRm0yendnMmU0YnhfNlZrVGYtZ1NrQ0JFYVBsMklDcmtDMzRZWUVJa0JZV0tiUWFyQnhvY3JWclNFRUJDX1lfUjlnQ3ZQODZBXzI0V3RiS05IdjM1TjJMeFBPR0pDZFpqT2lKaFlidkxnYWkxU0FxZw?oc=5",
+        "date": "19.12.2026"
+      },
       {
         "title": "ABD Ticaret Bakanı’na Kongre’de “Nvidia çipi” sorgusu - Orta Doğu Haber",
         "summary": "ABD Ticaret Bakanı’na Kongre’de “Nvidia çipi” sorgusu &nbsp;&nbsp; Orta Doğu Haber",
@@ -4138,14 +4154,14 @@
       "title": "Generative AI in Academic Writing: A Comparison of DeepSeek, Qwen, ChatGPT, Gemini, Llama, Mistral, and Gemma",
       "citations": 89,
       "authors": "Ömer Aydın, Enis Karaarslan, Fatih Safa Erenay",
-      "institutions": "Manisa Celal Bayar University, Muğla University",
+      "institutions": "Muğla University, Manisa Celal Bayar University",
       "link": "https://openalex.org/W4409480044"
     },
     {
       "title": "Inst-Inpaint: Instructing to Remove Objects with Diffusion Models",
       "citations": 84,
       "authors": "Ahmet Burak Yildirim, Vedat Baday, Erkut Erdem",
-      "institutions": "Koç University, Hacettepe University, Bilkent University",
+      "institutions": "Hacettepe University, Bilkent University, Koç University",
       "link": "https://openalex.org/W4362707108"
     },
     {
