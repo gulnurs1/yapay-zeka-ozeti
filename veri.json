@@ -1,7 +1,23 @@
 {
-  "sonGuncelleme": "20.12.2026 11:12",
+  "sonGuncelleme": "20.12.2026 16:12",
   "yeniEklenenler": {
     "reports": [
+      {
+        "title": "Uluslararası medya kuruluşları, Dong Nai şehrindeki yapay zeka veri merkezlerinin yatırım çekiciliğini övgüyle karşıladı. - Vietnam.vn",
+        "summary": "Uluslararası medya kuruluşları, Dong Nai şehrindeki yapay zeka veri merkezlerinin yatırım çekiciliğini övgüyle karşıladı. &nbsp;&nbsp; Vietnam.vn",
+        "tag": "Girişim & Ekosistem • 20.12.2026",
+        "source": "Vietnam.vn",
+        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPelg1clVSX1ppdTNNQWhBT0R4VTk0T3czZS1GYy1hb0cwRHNrLXZuc3BZY2h1UmlFS0F2T25JaEViSTlMV1BSLVRSYzhNekJhcVA0VHgyOWgwejlzMWNnanJicmx5ZThfbFlUWjFFWXhualVrUldueFJaYmV2b25LZkNLY21TYnk2UlozNkpURFlMNEtOT1FlbHJONUhLLWQwR0FYMUlmR3YtMFBDNmY4eUtmdw?oc=5",
+        "date": "20.12.2026"
+      },
+      {
+        "title": "OpenMed ile tıbbi rapor yerel bilgisayarda nasıl anonimleştirilir - Pasquale Pillitteri",
+        "summary": "OpenMed ile tıbbi rapor yerel bilgisayarda nasıl anonimleştirilir &nbsp;&nbsp; Pasquale Pillitteri",
+        "tag": "Rapor & Araştırma • 20.12.2026",
+        "source": "Pasquale Pillitteri",
+        "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNRVJNeHhXSjFVUXNPc1Z6aHRGaDRXUFU4NVZieURvNG54SndydVM4UGc5WDlxZUdhY242cVZLOUNaamNFZFVXR0V2QVlHeTZ2Z3RURzZXQ2U1NVFQbjU2bGFpb3hzbjFmNlFTU2dkb0YzTVZjOFZoRzdfMGdBQkNVNUI2TFA5UDVsYUFHZw?oc=5",
+        "date": "20.12.2026"
+      },
       {
         "title": "Asya, 2027'de yapay zeka yatırım dalgasının sınavıyla karşı karşıya kalacak. - Vietnam.vn",
         "summary": "Asya, 2027'de yapay zeka yatırım dalgasının sınavıyla karşı karşıya kalacak. &nbsp;&nbsp; Vietnam.vn",
@@ -1558,6 +1574,14 @@
       }
     ],
     "publicPolicies": [
+      {
+        "title": "Anadolu Üniversitesi ve BTK Akademi'den yapay zekâ okuryazarlığı için sertifika programı - 12punto",
+        "summary": "Anadolu Üniversitesi ve BTK Akademi'den yapay zekâ okuryazarlığı için sertifika programı &nbsp;&nbsp; 12punto",
+        "tag": "Eğitim & Müfredat • 20.12.2026",
+        "source": "12punto",
+        "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNdC1uYWZhSG1XeTUtMHE5QnYtWU9MNWJIc0d5WnlOdzg3NU1ObGNMUDd1TXl2SlNVMXdiNV9SQTlnMG51blVzeXZweE55a2hQN3R5VWNuRDdVdjRYQW9FSjNCYm9WZmhldVNGX29KNTFRNnBEYl9tOWJ6ZU1TbGhLWDZmQjF6ZlpvbVhFeDdFTDIxNFE0X3RlM2pmZ1UtWl9VbmFIQ2swWDM3S1VObmFSM0o2MXNWSDlKWGRaYmZQamNTdw?oc=5",
+        "date": "20.12.2026"
+      },
       {
         "title": "Anthropic’ten Claude’a fren: Yapay zeka ön eğitim araştırmalarına kısıtlama geldi - Takvim",
         "summary": "Anthropic’ten Claude’a fren: Yapay zeka ön eğitim araştırmalarına kısıtlama geldi &nbsp;&nbsp; Takvim",
@@ -3685,6 +3709,22 @@
     ],
     "articles": [
       {
+        "title": "Black Forest Labs, İsviçreli robotik girişimi Mimic'i satın aldı",
+        "summary": "Black Forest Labs, Zürih merkezli Mimic Robotics'i dokuz haneli bir bedelle satın aldı. 60'tan fazla kişilik ekip yeni robotik bölümünü oluşturacak.",
+        "tag": "Yapay Bülten • 20.12.2026",
+        "source": "Yapay Bülten",
+        "link": "https://yapaybulten.com/black-forest-labs-isvicreli-robotik-girisimi-mimici-satin-aldi/",
+        "date": "20.12.2026"
+      },
+      {
+        "title": "Kodiak, IKEA için Teksas'ta sürücüsüz günlük yük taşımacılığına başladı",
+        "summary": "Kodiak AI, IKEA yüklerini Dallas ile Houston arasındaki 219 millik otoyol hattında kabininde insan olmayan TIR'larla her gün taşımaya başladı.",
+        "tag": "Yapay Bülten • 20.12.2026",
+        "source": "Yapay Bülten",
+        "link": "https://yapaybulten.com/kodiak-ikea-icin-teksasta-surucusuz-gunluk-yuk-tasimaciligina-basladi/",
+        "date": "20.12.2026"
+      },
+      {
         "title": "Physical Intelligence, robotlar için genel amaçlı Pi 1 modelini tanıttı",
         "summary": "Physical Intelligence, farklı robotlarda çok adımlı görevleri yürüten Pi 1 modelini duyurdu. Görev ufku 39 saniyeden yaklaşık yedi dakikaya çıktı.",
         "tag": "Yapay Bülten • 20.12.2026",
@@ -4249,7 +4289,7 @@
       "title": "Inst-Inpaint: Instructing to Remove Objects with Diffusion Models",
       "citations": 84,
       "authors": "Ahmet Burak Yildirim, Vedat Baday, Erkut Erdem",
-      "institutions": "Hacettepe University, Bilkent University, Koç University",
+      "institutions": "Bilkent University, Koç University, Hacettepe University",
       "link": "https://openalex.org/W4362707108"
     },
     {
