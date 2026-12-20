@@ -1,7 +1,15 @@
 {
-  "sonGuncelleme": "19.12.2026 21:55",
+  "sonGuncelleme": "20.12.2026 00:39",
   "yeniEklenenler": {
     "reports": [
+      {
+        "title": "Yapay zeka şirketi ajanlarını anlamakta zorlanıyor - Bloomberght",
+        "summary": "Yapay zeka şirketi ajanlarını anlamakta zorlanıyor &nbsp;&nbsp; Bloomberght",
+        "tag": "Rapor & Araştırma • 20.12.2026",
+        "source": "Bloomberght",
+        "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPNlRQejk2VmdVQlcwUjZlSFZMVDNadGRqbHZjRVVLN3psNHl0UC1LUFJnRVptOENDQTg2eXNzZXZIZ2M1dE94VlFZbVFkRzlLdF9KeGJjWXdndlkwbHNrQWRQRjdDcDVubjZpWjBDNEl5WmtNRHZUR2xGYTRrcmZNWnVYU21iMHpiMl9YYUJrTQ?oc=5",
+        "date": "20.12.2026"
+      },
       {
         "title": "OpenAI’dan çarpıcı araştırma: Geliştirdikleri yapay zekayı kendileri bile çözemedi - Dünya Gazetesi",
         "summary": "OpenAI’dan çarpıcı araştırma: Geliştirdikleri yapay zekayı kendileri bile çözemedi &nbsp;&nbsp; Dünya Gazetesi",
@@ -1534,6 +1542,14 @@
       }
     ],
     "publicPolicies": [
+      {
+        "title": "Tapu ve kadastro eğitimlerinde yapay zekâ dönemi başladı - Habertürk",
+        "summary": "Tapu ve kadastro eğitimlerinde yapay zekâ dönemi başladı &nbsp;&nbsp; Habertürk",
+        "tag": "Eğitim & Müfredat • 20.12.2026",
+        "source": "Habertürk",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNSzREOFVvaGROYVUxSUljWmpJZ0FON0pUQjgtYWI2N0M2TzBxSjRjcWxEdnN6aVcxR1ZKU1ZObkQ0OE1RaGZqeVp0YnVnSk14bzh0VXFNZ3BwNzZwNVEydVBnVThGM19aWFBhb3k0ZTJ5REFUVThiUGN2VG5ZVDN0Um5qdHhCd2RZT0hNYkpyVFZXSGVmRnNzUklURllTRk5ocjVNdEhReGRPbVJhMHpIUElwVnFUSlZP?oc=5",
+        "date": "20.12.2026"
+      },
       {
         "title": "Sinop'ta lise öğrencileri, yapay zekâ araçlarına yazdıkları komutlarla münazara yaptırdı - Son Dakika",
         "summary": "Sinop'ta lise öğrencileri, yapay zekâ araçlarına yazdıkları komutlarla münazara yaptırdı &nbsp;&nbsp; Son Dakika",
@@ -4154,7 +4170,7 @@
       "title": "Generative AI in Academic Writing: A Comparison of DeepSeek, Qwen, ChatGPT, Gemini, Llama, Mistral, and Gemma",
       "citations": 89,
       "authors": "Ömer Aydın, Enis Karaarslan, Fatih Safa Erenay",
-      "institutions": "Muğla University, Manisa Celal Bayar University",
+      "institutions": "Manisa Celal Bayar University, Muğla University",
       "link": "https://openalex.org/W4409480044"
     },
     {
