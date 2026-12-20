@@ -1,5 +1,5 @@
 {
-  "sonGuncelleme": "20.12.2026 20:08",
+  "sonGuncelleme": "20.12.2026 23:34",
   "yeniEklenenler": {
     "reports": [
       {
@@ -2971,6 +2971,22 @@
     ],
     "globalLayers": [
       {
+        "title": "Hong Kong’s IPO Boom Loses Steam With 600 Deals in Waiting - Livemint",
+        "summary": "Hong Kong’s IPO Boom Loses Steam With 600 Deals in Waiting &nbsp;&nbsp; Livemint",
+        "tag": "Küresel M&A & Finans • 20.12.2026",
+        "source": "Livemint",
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNjFWVWVKVlFSR2lGYjFGNS1NSFloQng1cVF2dk5XSnl4ZXhpVHhSakZFa1B1dmx2Smpjd1FnNW5obTV2eF9WVGFvdDN2Y1lWSk5rbG1Sa0NVZ3NaNGRNRnZEemsyc1F6cVc0MmpDRktpbURmQTFWS2ZURDdFSmRKbUd3dU9nQ2pPZDR3a0V1ajhrQ0Viclc0VVR6Vk5Gb2NvVFdzSGw0ek5yUnJSazNB0gG0AUFVX3lxTE54Y044a3BGci1NWjYzMERwa3F6YWJsMFBYZGYwRHVDbEozZDRXdEpFZ3hBUDhTZEd1LXFDMDU1THFGYXlIMXJTZXVRWVpyQm1jdEgyV1ZkQ1liZ3JYS0hYT1hVQlJfaHdKdmd5WEI1eDg0WFVwdE1penFTOTg4LWRRVll5cGtfMWZnZ1k5ZkRKY3VvV3JsMFBTeTdqVDloOGt2MWFkUFcwRnFhYXBUWlh5Uk5hag?oc=5",
+        "date": "20.12.2026"
+      },
+      {
+        "title": "Samsung’s $15 Billion Deal Sprinkles Year-End Magic on Korea M&A - Bloomberg.com",
+        "summary": "Samsung’s $15 Billion Deal Sprinkles Year-End Magic on Korea M&amp;A &nbsp;&nbsp; Bloomberg.com",
+        "tag": "Küresel M&A & Finans • 20.12.2026",
+        "source": "Bloomberg.com",
+        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSjE2cVdLSzhCTGVTalU4aDdyclc1M2Z4VGZRUlNFNUI2dEVhaFVXUGZsQzJ1eExoZ0FEdGpfM2dZVmlOZHZwVk9Pc2ZCMWhLSW5uSk1zYXF0SUNGT3c1Q3g4T00zeE02WkdoM0o5dllZaGh0dElvTi1HdjlkcWV4SWMySlNmLXlZMXJ4VzlRQjQ1bXIyY2x6Vl9TN3NpNW96S25VekRJZktsTFR2ZndBQTg2ZFU?oc=5",
+        "date": "20.12.2026"
+      },
+      {
         "title": "Stripe Acquires AI Infrastructure Platform OpenRouter in Massive $7.5 Billion Deal - FF News",
         "summary": "Stripe Acquires AI Infrastructure Platform OpenRouter in Massive $7.5 Billion Deal &nbsp;&nbsp; FF News",
         "tag": "Küresel M&A & Finans • 18.12.2026",
@@ -4298,14 +4314,14 @@
       "title": "Generative AI in Academic Writing: A Comparison of DeepSeek, Qwen, ChatGPT, Gemini, Llama, Mistral, and Gemma",
       "citations": 89,
       "authors": "Ömer Aydın, Enis Karaarslan, Fatih Safa Erenay",
-      "institutions": "Manisa Celal Bayar University, Muğla University",
+      "institutions": "Muğla University, Manisa Celal Bayar University",
       "link": "https://openalex.org/W4409480044"
     },
     {
       "title": "Inst-Inpaint: Instructing to Remove Objects with Diffusion Models",
       "citations": 84,
       "authors": "Ahmet Burak Yildirim, Vedat Baday, Erkut Erdem",
-      "institutions": "Bilkent University, Koç University, Hacettepe University",
+      "institutions": "Hacettepe University, Koç University, Bilkent University",
       "link": "https://openalex.org/W4362707108"
     },
     {
