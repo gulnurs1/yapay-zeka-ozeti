@@ -1,7 +1,23 @@
 {
-  "sonGuncelleme": "20.12.2026 23:34",
+  "sonGuncelleme": "21.12.2026 02:39",
   "yeniEklenenler": {
     "reports": [
+      {
+        "title": "DALPHA, A Serisi’nde 47 Milyar KRW Yatırım Aldı; Toplam Fonlaması 60,3 Milyar KRW’ye Ulaştı - Unite.AI",
+        "summary": "DALPHA, A Serisi’nde 47 Milyar KRW Yatırım Aldı; Toplam Fonlaması 60,3 Milyar KRW’ye Ulaştı &nbsp;&nbsp; Unite.AI",
+        "tag": "Girişim & Ekosistem • 21.12.2026",
+        "source": "Unite.AI",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPcjQxU2lYWlJHVFI1eWxVX2ZSb0NmUFlCbEJlaWRXcXBKdFlVSzR4RGwxSWk1MlFuYmZLdTUtSWJRYW1fdzJtajk3cFhUUjRUU280ZVE1V1NUVHZyb2NvbTc2aUlveGdxS1VtY2lURWFoeU9RMlNNOHRpbjNnNGl6ak5FODRpR2F5NFVzV2JWYlVINFFZS2c?oc=5",
+        "date": "21.12.2026"
+      },
+      {
+        "title": "Claude'a yapay zeka geliştirme kısıtlaması: Yeni Opus modeli LLM araştırmalarını engelleyecek - EHA Medya",
+        "summary": "Claude'a yapay zeka geliştirme kısıtlaması: Yeni Opus modeli LLM araştırmalarını engelleyecek &nbsp;&nbsp; EHA Medya",
+        "tag": "Rapor & Araştırma • 21.12.2026",
+        "source": "EHA Medya",
+        "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPcWc2dGNXMUN5MW5PQzdnM2hWdDJiRzlzV01IOTVSY1RkYjFBMVdSRU03eDJ0azRTUkhtQU43ZThUdkktTmI0UTlTSXkzclRSRk9zNDdjNjRkTTdLS0haYVEtV1BsaWFOU0FIZlhhMjY1ZHZBc2M3WEdreWVVc2E5LS1xTU40OXprSjBHNXNOOVlBZ3lUX3dYdmdsVUxqUjBCNmhrLVRlNEhSaXVwRFNDN3FsRHVhcGxKLVI1bnF3?oc=5",
+        "date": "21.12.2026"
+      },
       {
         "title": "OpenAI faces tougher lending terms amid growing financial concerns: Report - Anadolu Ajansı",
         "summary": "OpenAI faces tougher lending terms amid growing financial concerns: Report &nbsp;&nbsp; Anadolu Ajansı",
@@ -1582,6 +1598,14 @@
       }
     ],
     "publicPolicies": [
+      {
+        "title": "Yapay zekâ risk kontrolüne ilişkin küresel mevzuat: Kamu kurumlarında yapay zekâ düzenlemelerinin sıkılaştırılması. - Vietnam.vn",
+        "summary": "Yapay zekâ risk kontrolüne ilişkin küresel mevzuat: Kamu kurumlarında yapay zekâ düzenlemelerinin sıkılaştırılması. &nbsp;&nbsp; Vietnam.vn",
+        "tag": "Kamu & Hukuk • 21.12.2026",
+        "source": "Vietnam.vn",
+        "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZ3ZEV1c4Nno5VEZjLTZtN3VLdE10cGFJVWw1UmNVeHg5ZHJ1YzlZSC1Xay1mYlBSRlBidWVYVU54WVMza09KN2M1WUhhWWRTQjF4QnRNS0ZneEwwb0VOTWtnbXVvcC1HaEx2dGNsTHhUSGtNLWFFWnRkOWlTeTJtam12djFBUnRQUVdVNjlOSFZkOUl0QjVrdHdXTnNEeXRxZlJEdjYzT1g2S1p3TGQtOF9NQ1VjYms?oc=5",
+        "date": "21.12.2026"
+      },
       {
         "title": "Bilim Fatih Tekno Akademi'de Geleceğin Teknolojilerine Yolculuk: Öğrencilerimiz Yapay Zekâ ve Kodlama Öğreniyor - T.C. Fatih Belediyesi",
         "summary": "Bilim Fatih Tekno Akademi'de Geleceğin Teknolojilerine Yolculuk: Öğrencilerimiz Yapay Zekâ ve Kodlama Öğreniyor &nbsp;&nbsp; T.C. Fatih Belediyesi",
@@ -4314,14 +4338,14 @@
       "title": "Generative AI in Academic Writing: A Comparison of DeepSeek, Qwen, ChatGPT, Gemini, Llama, Mistral, and Gemma",
       "citations": 89,
       "authors": "Ömer Aydın, Enis Karaarslan, Fatih Safa Erenay",
-      "institutions": "Muğla University, Manisa Celal Bayar University",
+      "institutions": "Manisa Celal Bayar University, Muğla University",
       "link": "https://openalex.org/W4409480044"
     },
     {
       "title": "Inst-Inpaint: Instructing to Remove Objects with Diffusion Models",
       "citations": 84,
       "authors": "Ahmet Burak Yildirim, Vedat Baday, Erkut Erdem",
-      "institutions": "Hacettepe University, Koç University, Bilkent University",
+      "institutions": "Koç University, Hacettepe University, Bilkent University",
       "link": "https://openalex.org/W4362707108"
     },
     {
