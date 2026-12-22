@@ -1,5 +1,5 @@
 {
-  "sonGuncelleme": "22.12.2026 08:09",
+  "sonGuncelleme": "22.12.2026 15:56",
   "yeniEklenenler": {
     "reports": [
       {
@@ -4133,6 +4133,22 @@
       }
     ],
     "articles": [
+      {
+        "title": "Anthropic, Claude'un model ön eğitimi araştırmalarını engelleyeceğini duyurdu",
+        "summary": "Anthropic, bir sonraki Opus modelinden itibaren Claude'un dil modeli ön eğitimi araştırmalarını engelleyeceğini açıkladı. Karar sektörde tepki çekti.",
+        "tag": "Yapay Bülten • 22.12.2026",
+        "source": "Yapay Bülten",
+        "link": "https://yapaybulten.com/anthropic-claude-on-egitim-arastirmalarini-engelleyecegini-duyurdu/",
+        "date": "22.12.2026"
+      },
+      {
+        "title": "Neel Nanda Google DeepMind'dan istifa etti, METR ekibine katılıyor",
+        "summary": "Google DeepMind'da yorumlanabilirlik ekibini yöneten Neel Nanda istifa etti. Ocak 2027'de METR'e katılacak, yapay zekanın yavaşlatılmasını istiyor.",
+        "tag": "Yapay Bülten • 22.12.2026",
+        "source": "Yapay Bülten",
+        "link": "https://yapaybulten.com/neel-nanda-google-deepminddan-istifa-etti-metr-ekibine-katiliyor/",
+        "date": "22.12.2026"
+      },
       {
         "title": "OpenAI, aynı anda duyan, konuşan ve gören GPT-Live-1.2 ses modelini duyurdu",
         "summary": "OpenAI, GPT-Live-1.2 ses modelini 18 Aralık 2026'da duyurdu. Model ChatGPT'de canlı kamera görüntüsü ve ekran paylaşımı üzerinden yönlendirme yapıyor.",
