@@ -1,7 +1,15 @@
 {
-  "sonGuncelleme": "23.12.2026 15:15",
+  "sonGuncelleme": "23.12.2026 20:47",
   "yeniEklenenler": {
     "reports": [
+      {
+        "title": "Türkiye'nin 'Yeni Yapay Zeka Öncelikleri'ne yönelik araştırma sonuçları - Cumhuriyet",
+        "summary": "Türkiye'nin 'Yeni Yapay Zeka Öncelikleri'ne yönelik araştırma sonuçları &nbsp;&nbsp; Cumhuriyet",
+        "tag": "Rapor & Araştırma • 23.12.2026",
+        "source": "Cumhuriyet",
+        "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNQWxDMDN5bDZ2VmRibXZTMHhNZFN4dWJHcGE4a2EwWXN0M3Q4bk9jZkR2Y24zM3BJcVd6OVlQOVBzNFVDbzZSU3M3b2tFRC1Fd21DcTZUSnVCS0JlVEhRN3kwaEEzeHRqNEFTY0hBVUxTVldCRGppMUhzX0F5NkphMnJveGRFaUhyTWpxZEprSmhQeGFkYzBBcVJ2TDVkMVZPX0FiV2QyWW5uODl5VlY1QVdRdG50em02WFhHQ1hEVjYxUQ?oc=5",
+        "date": "23.12.2026"
+      },
       {
         "title": "Nvidia'dan 70 milyar dolarlık yatırım hamles - Foreks.com",
         "summary": "Nvidia'dan 70 milyar dolarlık yatırım hamles &nbsp;&nbsp; Foreks.com",
@@ -1958,6 +1966,30 @@
       }
     ],
     "publicPolicies": [
+      {
+        "title": "Yapay Zekâ Akademisi’nde Eğitimler Tamamlandı - Haberes",
+        "summary": "Yapay Zekâ Akademisi’nde Eğitimler Tamamlandı &nbsp;&nbsp; Haberes",
+        "tag": "Eğitim & Müfredat • 23.12.2026",
+        "source": "Haberes",
+        "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5hVk1IUzQ5WlNOdWQxTGwyQnhZSGR4OUxqWUNIWDN3YlZ5ZDBmNXJSbjRmS0djeUtucWxTUDlJZWd2U0hTRHBQaFZfWWNhWm5lcE96S2NnZVZjLXRmRzdwNHdNdFFTd002Q0w1ZDFUUF84MEF1Y284MzJ3VQ?oc=5",
+        "date": "23.12.2026"
+      },
+      {
+        "title": "Dört eyalet, yapay zeka laboratuvarlarına karşı mahkeme kararıyla güvenlik denetimi için dava açtı - OrcaRouter",
+        "summary": "Dört eyalet, yapay zeka laboratuvarlarına karşı mahkeme kararıyla güvenlik denetimi için dava açtı &nbsp;&nbsp; OrcaRouter",
+        "tag": "Kamu & Hukuk • 23.12.2026",
+        "source": "OrcaRouter",
+        "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQN3ZCMDVkQTNNZ3Y2SFVkR044ZDhxNEpKTTB3R1NxV3c3V2FRWVdwckJ3OHEyLWtOMkJMN3VhQnBxaElBeV9ETk1RQzhyZXFmR1dEel9vUWtSVEhIZ19ra1h1RkdqSDlxOFdGR2FWNGJjSFdpcEhjLURBNGpsVXh4elBRTjlxZkdOWEFpWA?oc=5",
+        "date": "23.12.2026"
+      },
+      {
+        "title": "Yapay Zekâ Akademisi'nde 10 Proje Yarışmaya Hak Kazandı - Medya Midas",
+        "summary": "Yapay Zekâ Akademisi'nde 10 Proje Yarışmaya Hak Kazandı &nbsp;&nbsp; Medya Midas",
+        "tag": "Buluş & Üniversite Ar-Ge • 23.12.2026",
+        "source": "Medya Midas",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPM2VwdUlUY3FwdWFrQlIwUk53NDR5M0RDY2JMellkelR5SW1IbVg4cUVGNjZoMmdDb1ppazBwblBhTlFKR2U0VHdzMnNCeFRGb3V3S3pzR0Q0YmZaNnZ6Q0REZk9VODZqWUVNLUJvMHVTZnJnYmpZMERPdHpfTFJxeW1xWXhUYkZ1R196czBidE82UlR6U1hUcjdsN3Q1Vzg?oc=5",
+        "date": "23.12.2026"
+      },
       {
         "title": "Fatih'teki zirvede belediyeler için ortak yapay zeka platformu ve akademi gündeme geldi - Son Dakika",
         "summary": "Fatih'teki zirvede belediyeler için ortak yapay zeka platformu ve akademi gündeme geldi &nbsp;&nbsp; Son Dakika",
@@ -5190,7 +5222,7 @@
       "title": "Inst-Inpaint: Instructing to Remove Objects with Diffusion Models",
       "citations": 87,
       "authors": "Ahmet Burak Yildirim, Vedat Baday, Erkut Erdem",
-      "institutions": "Koç University, Bilkent University, Hacettepe University",
+      "institutions": "Hacettepe University, Koç University, Bilkent University",
       "link": "https://openalex.org/W4362707108"
     },
     {
