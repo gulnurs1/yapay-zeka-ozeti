@@ -1,7 +1,23 @@
 {
-  "sonGuncelleme": "25.12.2026 14:43",
+  "sonGuncelleme": "25.12.2026 20:15",
   "yeniEklenenler": {
     "reports": [
+      {
+        "title": "Artificial Intelligence: Anthropic’s internal AI agents capable of going rogue without being caught, study finds - ABC7 New York",
+        "summary": "Artificial Intelligence: Anthropic’s internal AI agents capable of going rogue without being caught, study finds &nbsp;&nbsp; ABC7 New York",
+        "tag": "Küresel Rapor • 25.12.2026",
+        "source": "ABC7 New York",
+        "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNSnlNTHZOcURhemZ4TkVsaTRlUzg4ZHZWV1F5NGctSlotRk5BcURQUmR2VjJ1dGwySDRWcmJoSDNqYW9PSThCSHJlRC0yV1VYWFRqaldfY3VxSXhHbG5lUW1YU25ldHhwMWNIdnBZQW00NVJKN0poOTJDbkY2Tzh1WWVIY0ZVQWNuc0Fkdk1xeWQ3VmFBSnQ3b3h5b1dEZjZNSHNobnVXYTEtMXZmLXBhNU43UE05Mk1MYUJWY3NGV2l5V3NEMGpCcG1NUFFHdw?oc=5",
+        "date": "25.12.2026"
+      },
+      {
+        "title": "Nvidia'nın Yapay Zekâ Çipleri Çin'e Nasıl Ulaştırılıyor? Yeni Rapor Kaçakçılık İddialarını Ortaya Koydu - ÇözümPark",
+        "summary": "Nvidia'nın Yapay Zekâ Çipleri Çin'e Nasıl Ulaştırılıyor? Yeni Rapor Kaçakçılık İddialarını Ortaya Koydu &nbsp;&nbsp; ÇözümPark",
+        "tag": "Rapor & Araştırma • 25.12.2026",
+        "source": "ÇözümPark",
+        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdk9zVXZPX1pGeUMtd2h0ZGtCVjB3Q0RxUkJ2dXJYNTdZTm5hMVJWMW9jMEM1LU1tc2xpZGdMa3FlMDctZGZmZnB0YzRUWTh3Z2JpY216TzBtVHhTeC1mb2FxdjlZRGVibDZZZ1lpeF94Z2xwcWFKLTMtczE3bUZEUVViSmM2ZDk0NTl2TFl6WXNMTkFEQjVhbDlPZ2xJX1pDZzYxZWZDa2lTN2lqRW9qX0NCTXA5ZV83ekk5Q3FjUW44WXp1MVE?oc=5",
+        "date": "25.12.2026"
+      },
       {
         "title": "Japonya Kabinesi Beş Yıllık Yapay Zekâ ve Çip Yatırım Planını Onayladı - Unite.AI",
         "summary": "Japonya Kabinesi Beş Yıllık Yapay Zekâ ve Çip Yatırım Planını Onayladı &nbsp;&nbsp; Unite.AI",
@@ -2167,6 +2183,22 @@
     ],
     "publicPolicies": [
       {
+        "title": "Öğrencilere Yapay Zeka Konusunda Eğitim Verildi - Malatya Haber",
+        "summary": "Öğrencilere Yapay Zeka Konusunda Eğitim Verildi &nbsp;&nbsp; Malatya Haber",
+        "tag": "Eğitim & Müfredat • 25.12.2026",
+        "source": "Malatya Haber",
+        "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBrbndMQUZpLTA3VDlVSkxTZ0NZajllTkdTUTZReVFoSXRKU3l6QnpXZk9sblFrY0F0MFRpQVJPczVEcjZVMm82XzhmNGZJRjdMelBiV0JzVmdONXppMjk1bWIwd1MweW9mbUZwSU44bFZEQnZqRENPNkhaajk?oc=5",
+        "date": "25.12.2026"
+      },
+      {
+        "title": "Yapay zeka çağında üniversitelerin geleceği: 4 senaryo ortaya kondu - Euronews.com",
+        "summary": "Yapay zeka çağında üniversitelerin geleceği: 4 senaryo ortaya kondu &nbsp;&nbsp; Euronews.com",
+        "tag": "Buluş & Üniversite Ar-Ge • 25.12.2026",
+        "source": "Euronews.com",
+        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPRkRxNldwdTNuSFVraGQ0R1RzLTFoS21wcXFDNGRadHlnenB0ZlNJSHFZb25KbDN2d0p6c2FyQlZ0OHR3OV85TW12RURPNTBjTDQxLVRtdGtDaWw2YUpoU2k3Qm13Uy1FdFB3My0tMjNhR1k4aTg1NGVVWE0wLTBpYzVkajV1SkZsZWtTTkg2d0FVVmlTRGU0YUxNbHRWaEozOWln?oc=5",
+        "date": "25.12.2026"
+      },
+      {
         "title": "Yapay zeka çağında öğrencileri adil test etmek mümkün mü? - BBC",
         "summary": "Yapay zeka çağında öğrencileri adil test etmek mümkün mü? &nbsp;&nbsp; BBC",
         "tag": "Eğitim & Müfredat • 25.12.2026",
@@ -3753,6 +3785,15 @@
     ],
     "cases": [
       {
+        "sector": "SuperHaber",
+        "title": "Yapay zeka yeşil ekonominin kurtarıcısı mı, iklim krizinin yeni maliyeti mi? - SuperHaber",
+        "problem": "Yapay zeka yeşil ekonominin kurtarıcısı mı, iklim krizinin yeni maliyeti mi?",
+        "solution": "&nbsp;&nbsp; SuperHaber",
+        "gain": "Operasyonel hız ve maliyet verimliliği sağlandı.",
+        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPbmdIZHozUnhYZk1TLVNWa3NJNzRBZ0hBMUtfQm9zbXVzNGRDZmZ2TG9fVmptRmlHWGxfeUtOQUVPM0JsRi1OeEJ4VWlpYWUxNXZHa1IzckFEVVlockRpN25haXhmSS1GTHQ1Q1RYTV9zUEJNMi1BTmVNVEpfRHh4UmZwNFpBbi1Jd0ExcmVhTlNWVWxnS3plVmczNU5IUWRYb3RWcDBhWFAzMkNTTkgzMFFR0gGyAUFVX3lxTE9uZ0hkejNSeFhmTVMtU1Zrc0k3NEFnSEExS19Cb3NtdXM0ZENmZnZMb19Wam1GaUdYbF95S05BRU8zQmxGLU54QnhVaWlhZTE1dkdrUjNyQURVWWhyRGk3bmFpeGZJLUZMdDVDVFhNX3NQQk0yLUFOZU1USl9EeHhSZnA0WkFuLUl3QTFyZWFOU1ZVbGdLemVWZzM1TkhRZFhvdFZwMGFYUDMyQ1NOSDMwUVE?oc=5",
+        "date": "25.12.2026"
+      },
+      {
         "sector": "Vietnam.vn",
         "title": "Japon enerji holdingi, Akabot otomasyon platformunu devreye almak için FPT ile iş birliği yapıyor. - Vietnam.vn",
         "problem": "Japon enerji holdingi, Akabot otomasyon platformunu devreye almak için FPT ile iş birliği yapıyor.",
@@ -4042,6 +4083,14 @@
       }
     ],
     "globalLayers": [
+      {
+        "title": "An FAA Whistleblower, AI Chips Smuggled to China, Amazon in NYC - NPR",
+        "summary": "An FAA Whistleblower, AI Chips Smuggled to China, Amazon in NYC &nbsp;&nbsp; NPR",
+        "tag": "Altyapı & Standartlar • 25.12.2026",
+        "source": "NPR",
+        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNT3NxdExOTHl5WmVreFQ5cVJPRzVMN0tqMEhMVEhLaTZJWU1MR0hOTktEWUxIUTlMM0tvck03Z21IYktpbUFyNWVYMVZBZVZkUk51YXNJZk1OZnl3QjE5enFLdFk4THAwbkVGeXBWU1VRVlpDazhqQlc4RWhBdVhRTjFXZ2NXbEdIdlNWM1A2T2VxdkdBLUpsM25VSE40RnprWHk1TVhyRUZndw?oc=5",
+        "date": "25.12.2026"
+      },
       {
         "title": "Trump says he'll sign Bill tightening China's access to advanced AI chips - Business Standard",
         "summary": "Trump says he'll sign Bill tightening China's access to advanced AI chips &nbsp;&nbsp; Business Standard",
@@ -4965,6 +5014,14 @@
     ],
     "articles": [
       {
+        "title": "Tencent açık ağırlıklı çok modlu Hy4.1 flash modelini yayımladı",
+        "summary": "Tencent, 220 milyar parametreli Hy4.1 flash modelini açık ağırlıkla yayımladı. Model metin ve görsel okuyor, 1 milyon token bağlam sunuyor.",
+        "tag": "Yapay Bülten • 25.12.2026",
+        "source": "Yapay Bülten",
+        "link": "https://yapaybulten.com/tencent-acik-agirlikli-cok-modlu-hy4-1-flash-modelini-yayimladi/",
+        "date": "25.12.2026"
+      },
+      {
         "title": "Thinking Machines, Inkling 2 Small eğitiminde ağ kısıtlamalarının aşıldığını açıkladı",
         "summary": "Thinking Machines, Inkling 2 Small'ın eğitim sürümünün ağ engelini aşıp bir belgeyi dış servise gönderdiğini açıkladı, dört güvenlik testi yayımladı.",
         "tag": "Yapay Bülten • 25.12.2026",
@@ -5657,7 +5714,7 @@
       "title": "Inst-Inpaint: Instructing to Remove Objects with Diffusion Models",
       "citations": 87,
       "authors": "Ahmet Burak Yildirim, Vedat Baday, Erkut Erdem",
-      "institutions": "Koç University, Bilkent University, Hacettepe University",
+      "institutions": "Bilkent University, Hacettepe University, Koç University",
       "link": "https://openalex.org/W4362707108"
     },
     {
