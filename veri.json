@@ -1,7 +1,15 @@
 {
-  "sonGuncelleme": "24.12.2026 20:33",
+  "sonGuncelleme": "25.12.2026 00:43",
   "yeniEklenenler": {
     "reports": [
+      {
+        "title": "Yapay zeka hastalar ısrar edince hayati tıbbi tavsiyelerden vazgeçiyor - TRT Haber",
+        "summary": "Yapay zeka hastalar ısrar edince hayati tıbbi tavsiyelerden vazgeçiyor &nbsp;&nbsp; TRT Haber",
+        "tag": "Rapor & Araştırma • 25.12.2026",
+        "source": "TRT Haber",
+        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRTJnem9jRVR6SjZiWGJnZmtNWmxmNkV4NWFQQk9WV0dVTkFjeGZhVnMzSjNFQS1sb0hGSEdsdHNwbUJFMGRIaFR0X0l4WktUMHZMUVNvOWJvVEhCS2xDck1rTTNpOW1oM0UwYVgyOW55enRvbGNxWlFQTW1DWHZBbDdjZWxsMVhtRTZVWTdJejdXVll4bVRsZ01UZzJyc1JKMU4yZ1BFT1RpY3hTTk8zNjJhY2p2b1dZQ3NN?oc=5",
+        "date": "25.12.2026"
+      },
       {
         "title": "Silicon Valley tech workers turn to astrologers, psychics amid AI boom: Report - Anadolu Ajansı",
         "summary": "Silicon Valley tech workers turn to astrologers, psychics amid AI boom: Report &nbsp;&nbsp; Anadolu Ajansı",
@@ -5441,14 +5449,14 @@
       "title": "Generative AI in Academic Writing: A Comparison of DeepSeek, Qwen, ChatGPT, Gemini, Llama, Mistral, and Gemma",
       "citations": 89,
       "authors": "Ömer Aydın, Enis Karaarslan, Fatih Safa Erenay",
-      "institutions": "Muğla University, Manisa Celal Bayar University",
+      "institutions": "Manisa Celal Bayar University, Muğla University",
       "link": "https://openalex.org/W4409480044"
     },
     {
       "title": "Inst-Inpaint: Instructing to Remove Objects with Diffusion Models",
       "citations": 87,
       "authors": "Ahmet Burak Yildirim, Vedat Baday, Erkut Erdem",
-      "institutions": "Bilkent University, Hacettepe University, Koç University",
+      "institutions": "Hacettepe University, Koç University, Bilkent University",
       "link": "https://openalex.org/W4362707108"
     },
     {
