@@ -1,7 +1,31 @@
 {
-  "sonGuncelleme": "25.12.2026 20:15",
+  "sonGuncelleme": "26.12.2026 00:16",
   "yeniEklenenler": {
     "reports": [
+      {
+        "title": "Herkese Fon Yapay Zeka Destekli Yatırım Asistanını Kullanıma Sundu - Fintechtime",
+        "summary": "Herkese Fon Yapay Zeka Destekli Yatırım Asistanını Kullanıma Sundu &nbsp;&nbsp; Fintechtime",
+        "tag": "Girişim & Ekosistem • 26.12.2026",
+        "source": "Fintechtime",
+        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNcGkzWWdJWEhqQmpPUXhHdlpoeHE0UGRxbEtld0tyUlQzUzBJUXgwLTFmdlpRWDV0UXN1N0Jwb1p5VkVXUVYySmN6SUJydno5TjlsT3NpVzk5V2ttb3ZUNUNQM0JySWp6ajVFd1hvTVEtdm5mZDRFclVHclA4VkcxOTcwS0lWdGpndHptQ1N5a2hqMmVrYUlheW1jNWFzb3Z6?oc=5",
+        "date": "26.12.2026"
+      },
+      {
+        "title": "SI vs AI: who uses super intelligence in job postings - Revelio Labs",
+        "summary": "SI vs AI: who uses super intelligence in job postings &nbsp;&nbsp; Revelio Labs",
+        "tag": "Küresel Rapor • 26.12.2026",
+        "source": "Revelio Labs",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8xT3FkbGE4czRfUGFhU0lLVkw4NXNzRlEzVDJqUUNnNnZGSC0xTHF0Vy0tbG9EVVhycE56dXU4Vk1TeGF3OHJxMGhrWl9XMEdsTVp4bkQ0V3FHZW04OGt5NEF2c3lFaUN0bTZLeHZNOW9OMGlQN3p1V1ktaENOdw?oc=5",
+        "date": "26.12.2026"
+      },
+      {
+        "title": "Karabük Üniversitesi'nde yapay zekâ akademisi tamamlandı - Saray Medya",
+        "summary": "Karabük Üniversitesi'nde yapay zekâ akademisi tamamlandı &nbsp;&nbsp; Saray Medya",
+        "tag": "Rapor & Araştırma • 26.12.2026",
+        "source": "Saray Medya",
+        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQOFFwdVQtQ2YzZk9nalJneEdYZjVkVkFRVkZqUWZBUndxbVgxRGJRRUw1cXU1QmY5UF9yZ0gxbWs2aHBsRWJ4VEhveUpMYWpXTDZzcEVXXzl2UGVwaXNSSHJveDVJNGJZT3h0bHpfN2NEMFR6aVVKYlgtcHM3QnR1V1A2dHFUQ1lJUk80QktJaTJSc0VuYXU5MVZRbzQ?oc=5",
+        "date": "26.12.2026"
+      },
       {
         "title": "Artificial Intelligence: Anthropic’s internal AI agents capable of going rogue without being caught, study finds - ABC7 New York",
         "summary": "Artificial Intelligence: Anthropic’s internal AI agents capable of going rogue without being caught, study finds &nbsp;&nbsp; ABC7 New York",
@@ -5707,14 +5731,14 @@
       "title": "Generative AI in Academic Writing: A Comparison of DeepSeek, Qwen, ChatGPT, Gemini, Llama, Mistral, and Gemma",
       "citations": 89,
       "authors": "Ömer Aydın, Enis Karaarslan, Fatih Safa Erenay",
-      "institutions": "Muğla University, Manisa Celal Bayar University",
+      "institutions": "Manisa Celal Bayar University, Muğla University",
       "link": "https://openalex.org/W4409480044"
     },
     {
       "title": "Inst-Inpaint: Instructing to Remove Objects with Diffusion Models",
       "citations": 87,
       "authors": "Ahmet Burak Yildirim, Vedat Baday, Erkut Erdem",
-      "institutions": "Bilkent University, Hacettepe University, Koç University",
+      "institutions": "Hacettepe University, Bilkent University, Koç University",
       "link": "https://openalex.org/W4362707108"
     },
     {
