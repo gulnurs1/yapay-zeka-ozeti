@@ -1,7 +1,15 @@
 {
-  "sonGuncelleme": "26.12.2026 00:16",
+  "sonGuncelleme": "26.12.2026 06:16",
   "yeniEklenenler": {
     "reports": [
+      {
+        "title": "Banks face surge in cyberattacks powered by artificial intelligence: Report - Anadolu Ajansı",
+        "summary": "Banks face surge in cyberattacks powered by artificial intelligence: Report &nbsp;&nbsp; Anadolu Ajansı",
+        "tag": "Küresel Rapor • 26.12.2026",
+        "source": "Anadolu Ajansı",
+        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSW96a25BOEJZcGFRLXlMTVpmcFRMcklhRFBsX2ZNeWNfS0N4RXZkTkIxTktmek9HdGY4REg4b3EtUXRHUnBCSS1jSXlCcVdvejR0S29pRjN6dEs4YkxZTlNNNFNHb3pPS05WdzNxSjhYRjdrU0VwcFBPRzNJOGVyenlBVEhNSUx3OS1hcklJcUpncHRoblREemNyRWN0MUZOcTRoMkhvLXFtVE9KTnNfcDdodjd4UQ?oc=5",
+        "date": "26.12.2026"
+      },
       {
         "title": "Herkese Fon Yapay Zeka Destekli Yatırım Asistanını Kullanıma Sundu - Fintechtime",
         "summary": "Herkese Fon Yapay Zeka Destekli Yatırım Asistanını Kullanıma Sundu &nbsp;&nbsp; Fintechtime",
@@ -5738,7 +5746,7 @@
       "title": "Inst-Inpaint: Instructing to Remove Objects with Diffusion Models",
       "citations": 87,
       "authors": "Ahmet Burak Yildirim, Vedat Baday, Erkut Erdem",
-      "institutions": "Hacettepe University, Bilkent University, Koç University",
+      "institutions": "Bilkent University, Koç University, Hacettepe University",
       "link": "https://openalex.org/W4362707108"
     },
     {
