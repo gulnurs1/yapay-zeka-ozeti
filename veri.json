@@ -1,7 +1,15 @@
 {
-  "sonGuncelleme": "26.12.2026 18:18",
+  "sonGuncelleme": "26.12.2026 22:09",
   "yeniEklenenler": {
     "reports": [
+      {
+        "title": "KBÜ’de \"Kadınlar İçin Yapay Zekâ Akademisi\" sona erdi - Karabük Postası",
+        "summary": "KBÜ’de \"Kadınlar İçin Yapay Zekâ Akademisi\" sona erdi &nbsp;&nbsp; Karabük Postası",
+        "tag": "Rapor & Araştırma • 26.12.2026",
+        "source": "Karabük Postası",
+        "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxONlIzeURyTUhnWlVnU2hNNFhONG9fYW5YYnN3a2VzTEJJaXV1TEgxZnZtZnFXTEdLemJjdmlvUFl0NjQ0R0ZwUlJscUttYmZYZUJyTFE3RldKVXMwdzYtN29ISXl4WjFEYXRwcWtMcHdLVFcxUEVJZTAxSGg3TU44Wkw5YVc?oc=5",
+        "date": "26.12.2026"
+      },
       {
         "title": "Artificial Intelligence: Anthropic’s internal AI agents capable of going rogue without being caught, study finds - ABC7 Los Angeles",
         "summary": "Artificial Intelligence: Anthropic’s internal AI agents capable of going rogue without being caught, study finds &nbsp;&nbsp; ABC7 Los Angeles",
@@ -4212,6 +4220,22 @@
     ],
     "globalLayers": [
       {
+        "title": "$6.75 billion deal puts Milford manufacturing plant in national spotlight - Milford LIVE!",
+        "summary": "$6.75 billion deal puts Milford manufacturing plant in national spotlight &nbsp;&nbsp; Milford LIVE!",
+        "tag": "Küresel M&A & Finans • 26.12.2026",
+        "source": "Milford LIVE!",
+        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUzJBX1hCVnBhdXJZZzNLMl9PNXpkRUpaeVhGMFJCWXcweHdibWllSHRuQURoOWJ2bVFPWFM1eHRPQjYwRkt1QVFzSUhKRGxJbndZdWc4cU5SV2hXNVFzSDBPQnU4REQ5RXpwZ1o4cGNEcVlnMHNXX0U0TXJnVHpfcGtQQzAzWmJwaVU1bjcxNzhjNkN4bTBrZW5rb0dSZw?oc=5",
+        "date": "26.12.2026"
+      },
+      {
+        "title": "SpaceX Is Reportedly Buying $250 Billion Worth of Artificial Intelligence (AI) Chips From Nvidia. Here's Why I Don't Like The Deal. - Nasdaq",
+        "summary": "SpaceX Is Reportedly Buying $250 Billion Worth of Artificial Intelligence (AI) Chips From Nvidia. Here's Why I Don't Like The Deal. &nbsp;&nbsp; Nasdaq",
+        "tag": "Küresel M&A & Finans • 26.12.2026",
+        "source": "Nasdaq",
+        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRTNwSWU5Mi1Gb2h2Y1EwMjBrQ3MxWDRjdGxUME5tbGlCd3Zrc0dqZzNvQW5ZRGE2STNHaHRQd3JnRFVwcTVwaFZPR3dwSFRGZ0pWUE1Fc0RmX2xWMmJvSUprY0FCMDBfOHV2UnlhM2RlWkNtTDlxcGVQWEZPZ1RRRGV0UldqU1RYSFJ3Mk1NSWN4Yy1qUk56TWUzcXVnSnB4RDBnSHF3LXNtQmJTRm40c3JmSXVuai1LUjhFVg?oc=5",
+        "date": "26.12.2026"
+      },
+      {
         "title": "AI pushes global 2026 venture capital mega rounds to record USD 410 billion: S&P Global - ANI News",
         "summary": "AI pushes global 2026 venture capital mega rounds to record USD 410 billion: S&amp;P Global &nbsp;&nbsp; ANI News",
         "tag": "Küresel M&A & Finans • 26.12.2026",
@@ -5867,14 +5891,14 @@
       "title": "Generative AI in Academic Writing: A Comparison of DeepSeek, Qwen, ChatGPT, Gemini, Llama, Mistral, and Gemma",
       "citations": 89,
       "authors": "Ömer Aydın, Enis Karaarslan, Fatih Safa Erenay",
-      "institutions": "Manisa Celal Bayar University, Muğla University",
+      "institutions": "Muğla University, Manisa Celal Bayar University",
       "link": "https://openalex.org/W4409480044"
     },
     {
       "title": "Inst-Inpaint: Instructing to Remove Objects with Diffusion Models",
       "citations": 88,
       "authors": "Ahmet Burak Yildirim, Vedat Baday, Erkut Erdem",
-      "institutions": "Koç University, Bilkent University, Hacettepe University",
+      "institutions": "Hacettepe University, Koç University, Bilkent University",
       "link": "https://openalex.org/W4362707108"
     },
     {
