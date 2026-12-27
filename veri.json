@@ -1,7 +1,15 @@
 {
-  "sonGuncelleme": "26.12.2026 22:09",
+  "sonGuncelleme": "27.12.2026 01:30",
   "yeniEklenenler": {
     "reports": [
+      {
+        "title": "AI startup crams 26.4B reasoning model into 4.8GB file for fanless MacBook Air and 8GB Nvidia GPUs — Neutrino-2 hits 102 tokens per second, but early testers report endless loops - Tom's Hardware",
+        "summary": "AI startup crams 26.4B reasoning model into 4.8GB file for fanless MacBook Air and 8GB Nvidia GPUs — Neutrino-2 hits 102 tokens per second, but early testers report endless loops &nbsp;&nbsp; Tom's Hardware",
+        "tag": "Küresel Rapor • 27.12.2026",
+        "source": "Tom's Hardware",
+        "link": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxPZ2tkcnpUYnVZU005UkIyLUxRcjVDTE15aWtlUUhPWmVFTmRUbnk1OFl2Z1FiMU5jRjR4RExRSllrU0RZMVExcGdyLVUwU25CTlN5SkJiVF9pMWd1aU9ZSWZfdFZLN1BKNUcwSjFmejE0QmpRcmhESjFPT0lJRXIwWmFPOFhqWGNpeFl3OUhXQkpIb0Vid2FsZ0JiRTBtQ3BuaWhGSjFtbmNkVmxVWTQ5MDVGVWR2X1psaXpjVm1YRXJhckVQa2s3Y28tczNQcHc2MV9ubEFPMFM5YTRkNVZ6cGJyQTBpSGdOQXhxZnZQS01qbEE0RjJuS2ZwUzNWSUIzZ1Zmb3dwanZBYW1LREJWSFZxTDBXSWtiV3NxSlFINjdpNU0xTTVPY2hYbnU5MnFPVjJwY1ZvY0ctdGpSbC1qWmt1dFlUd2hHeS13ZHFLS1AxdzBCcUpYY3RhWmhyOTA?oc=5",
+        "date": "27.12.2026"
+      },
       {
         "title": "KBÜ’de \"Kadınlar İçin Yapay Zekâ Akademisi\" sona erdi - Karabük Postası",
         "summary": "KBÜ’de \"Kadınlar İçin Yapay Zekâ Akademisi\" sona erdi &nbsp;&nbsp; Karabük Postası",
@@ -5898,7 +5906,7 @@
       "title": "Inst-Inpaint: Instructing to Remove Objects with Diffusion Models",
       "citations": 88,
       "authors": "Ahmet Burak Yildirim, Vedat Baday, Erkut Erdem",
-      "institutions": "Hacettepe University, Koç University, Bilkent University",
+      "institutions": "Koç University, Bilkent University, Hacettepe University",
       "link": "https://openalex.org/W4362707108"
     },
     {
