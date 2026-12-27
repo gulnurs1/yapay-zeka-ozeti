@@ -1,7 +1,15 @@
 {
-  "sonGuncelleme": "27.12.2026 01:30",
+  "sonGuncelleme": "27.12.2026 07:44",
   "yeniEklenenler": {
     "reports": [
+      {
+        "title": "S&P Global: Dev yatırım turlarında 410 milyar dolarlık rekor - N24",
+        "summary": "S&amp;P Global: Dev yatırım turlarında 410 milyar dolarlık rekor &nbsp;&nbsp; N24",
+        "tag": "Girişim & Ekosistem • 27.12.2026",
+        "source": "N24",
+        "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOQVQxWVQ4ZjA5TDk0WkZ5Qkk4dTcxOEE0ZVZtLUJTSWtCYTBjanZ3SmJzRmMtQUE3eW5XUERLcFBNZTQzNmVQclFtd080bkR1aWFtUjQ3NktCVDFucTdlQkc2Q1Fzd3h3TmpWX1RGbUxORFdoWWQ0WWRLWUcwbWRRWmIxdm51VWswQU9QRkZqaw?oc=5",
+        "date": "27.12.2026"
+      },
       {
         "title": "AI startup crams 26.4B reasoning model into 4.8GB file for fanless MacBook Air and 8GB Nvidia GPUs — Neutrino-2 hits 102 tokens per second, but early testers report endless loops - Tom's Hardware",
         "summary": "AI startup crams 26.4B reasoning model into 4.8GB file for fanless MacBook Air and 8GB Nvidia GPUs — Neutrino-2 hits 102 tokens per second, but early testers report endless loops &nbsp;&nbsp; Tom's Hardware",
@@ -4228,6 +4236,14 @@
     ],
     "globalLayers": [
       {
+        "title": "Data center safety: AI infrastructure risks - Data Center Dynamics",
+        "summary": "Data center safety: AI infrastructure risks &nbsp;&nbsp; Data Center Dynamics",
+        "tag": "Altyapı & Standartlar • 27.12.2026",
+        "source": "Data Center Dynamics",
+        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQelBSV25XQnV2REtzQTdpMmo3Yjk4UUhSNkE4X1RxSnBZd2JHQUp3cDNzM1BTQ21qb3hsUXpJbER3MllrSFFwby1PdkxkdEU4bFZFRGNJZTJLdkpYYVZISXE2cHpSR0VYUTVlU1BBVnJRNXUyZFYtZ3U0bHJ6TGV1bkhDdHhxNklVV0JGNFhfSXhFanhlVEotWQ?oc=5",
+        "date": "27.12.2026"
+      },
+      {
         "title": "$6.75 billion deal puts Milford manufacturing plant in national spotlight - Milford LIVE!",
         "summary": "$6.75 billion deal puts Milford manufacturing plant in national spotlight &nbsp;&nbsp; Milford LIVE!",
         "tag": "Küresel M&A & Finans • 26.12.2026",
@@ -5182,6 +5198,22 @@
     ],
     "articles": [
       {
+        "title": "SK hynix, yapay zeka belleği HBM4E'nin seri üretimine planlanandan erken başladı",
+        "summary": "SK hynix, HBM4E geliştirmesini tamamladı ve 8 katmanlı 32 GB ürünle seri üretime erken geçti. Bellek, pin başına 16 Gbps hızı aşıyor.",
+        "tag": "Yapay Bülten • 27.12.2026",
+        "source": "Yapay Bülten",
+        "link": "https://yapaybulten.com/sk-hynix-hbm4e-seri-uretimine-erken-basladi/",
+        "date": "27.12.2026"
+      },
+      {
+        "title": "OpenAI, Voyager Programını ve Yeni Yapay Zeka Modeli GPT-Ada’yı Tanıttı",
+        "summary": "OpenAI, Voyager Programını ve Yeni Yapay Zeka Modeli GPT-Ada’yı Tanıttı",
+        "tag": "TRAI Bülten • 27.12.2026",
+        "source": "TRAI Bülten",
+        "link": "https://turkiye.ai/openai-voyager-programini-ve-yeni-yapay-zeka-modeli-gpt-adayi-tanitti/",
+        "date": "27.12.2026"
+      },
+      {
         "title": "Ant Group, 560 milyar parametreli Ling-3.3-flash modelini açık ağırlıkla yayımladı",
         "summary": "Ant Group, metin, görsel ve video girdisi alan Ling-3.3-flash modelini MIT lisansıyla yayımladı. Model, Intelligence Index'te 41 puan aldı.",
         "tag": "Yapay Bülten • 26.12.2026",
@@ -5883,7 +5915,7 @@
   "guncelAkademikLiderler": [
     {
       "title": "GWTC-4.0: Methods for Identifying and Characterizing Gravitational-wave Transients",
-      "citations": 154,
+      "citations": 155,
       "authors": "Adrian G. Abac, I. Abouelfettouh, Fausto Acernese",
       "institutions": "Türkiye Üniversiteleri",
       "link": "https://openalex.org/W4417256931"
@@ -5899,19 +5931,19 @@
       "title": "Generative AI in Academic Writing: A Comparison of DeepSeek, Qwen, ChatGPT, Gemini, Llama, Mistral, and Gemma",
       "citations": 89,
       "authors": "Ömer Aydın, Enis Karaarslan, Fatih Safa Erenay",
-      "institutions": "Muğla University, Manisa Celal Bayar University",
+      "institutions": "Manisa Celal Bayar University, Muğla University",
       "link": "https://openalex.org/W4409480044"
     },
     {
       "title": "Inst-Inpaint: Instructing to Remove Objects with Diffusion Models",
       "citations": 88,
       "authors": "Ahmet Burak Yildirim, Vedat Baday, Erkut Erdem",
-      "institutions": "Koç University, Bilkent University, Hacettepe University",
+      "institutions": "Bilkent University, Koç University, Hacettepe University",
       "link": "https://openalex.org/W4362707108"
     },
     {
       "title": "TabPFN-3.5: Technical Report",
-      "citations": 84,
+      "citations": 86,
       "authors": "Benjamin Jäger, Nick Erickson, Léo Grinsztajn",
       "institutions": "Gazi University",
       "link": "https://openalex.org/W7213514489"
