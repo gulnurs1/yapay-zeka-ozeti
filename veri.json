@@ -1,5 +1,5 @@
 {
-  "sonGuncelleme": "27.12.2026 23:06",
+  "sonGuncelleme": "28.12.2026 02:50",
   "yeniEklenenler": {
     "reports": [
       {
@@ -6099,14 +6099,14 @@
       "title": "Generative AI in Academic Writing: A Comparison of DeepSeek, Qwen, ChatGPT, Gemini, Llama, Mistral, and Gemma",
       "citations": 89,
       "authors": "Ömer Aydın, Enis Karaarslan, Fatih Safa Erenay",
-      "institutions": "Manisa Celal Bayar University, Muğla University",
+      "institutions": "Muğla University, Manisa Celal Bayar University",
       "link": "https://openalex.org/W4409480044"
     },
     {
       "title": "Inst-Inpaint: Instructing to Remove Objects with Diffusion Models",
       "citations": 88,
       "authors": "Ahmet Burak Yildirim, Vedat Baday, Erkut Erdem",
-      "institutions": "Koç University, Hacettepe University, Bilkent University",
+      "institutions": "Hacettepe University, Bilkent University, Koç University",
       "link": "https://openalex.org/W4362707108"
     },
     {
