@@ -1,7 +1,23 @@
 {
-  "sonGuncelleme": "31.12.2026 17:21",
+  "sonGuncelleme": "31.12.2026 22:45",
   "yeniEklenenler": {
     "reports": [
+      {
+        "title": "Who Pays for the AI Power Build? - The Well News",
+        "summary": "Who Pays for the AI Power Build? &nbsp;&nbsp; The Well News",
+        "tag": "Küresel Rapor • 31.12.2026",
+        "source": "The Well News",
+        "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPQklRTGlWWjRQQ2lBSmRaSk15bXlpVFJTNmVROTVRalZ3V1IyMGNpakl4c2pLeEs0RnhkZzFkUzJjQ2JDU0dLaE1VenA3T0tUTy1Ia3ZkTVNKMWVUNmY4Rk8wX2QwWXZsR2VtTzFvZG83RFlNNHNBM2lpSEFQUDJQQTdNZEpDekZ0dUVnSg?oc=5",
+        "date": "31.12.2026"
+      },
+      {
+        "title": "Güney Kore, Fiziksel Yapay Zekâ Hamlesi ve Öncü Yapay Zekâ Geliştirmeyi Planlıyor - Unite.AI",
+        "summary": "Güney Kore, Fiziksel Yapay Zekâ Hamlesi ve Öncü Yapay Zekâ Geliştirmeyi Planlıyor &nbsp;&nbsp; Unite.AI",
+        "tag": "Rapor & Araştırma • 31.12.2026",
+        "source": "Unite.AI",
+        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOM1N6cE1DU1RfYkQzcnZDZ201Nks3MzlxM1BpV2NLZkpJTW5UQXItbVk5WEt6MF9Na2lsVEhPQnMtVGFrVkVjYlhGVnM1Q280cXhkUVpzT0pnbFRzSVdVNVNTRGtfSm8yTjExMFc3dlVsTU9VVVEyYUdXWVJZVDdKcFJuVTBHZ3hIeERnT0JiUko?oc=5",
+        "date": "31.12.2026"
+      },
       {
         "title": "Güney Kore hükümeti yapay zeka modeli için 7 milyar dolara yakın yatırım planını onayladı - Son Dakika",
         "summary": "Güney Kore hükümeti yapay zeka modeli için 7 milyar dolara yakın yatırım planını onayladı &nbsp;&nbsp; Son Dakika",
@@ -4897,6 +4913,15 @@
     ],
     "cases": [
       {
+        "sector": "Infosys",
+        "title": "Energy, AI, and the future of work - Infosys",
+        "problem": "Energy, AI, and the future of work &nbsp;&nbsp; Infosys",
+        "solution": "Energy, AI, and the future of work - Infosys",
+        "gain": "Operasyonel hız ve maliyet verimliliği sağlandı.",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAwZ1hZb1hwUHNMaEJIWGJIamtELUpNT0c3M0VZR1pDbWxqN1hOWGs2ajFXVHhraTFMV3hpaGdJdWNxa3JHbmFmS01HLVY5M1lVd2pWaEg0MU1NMmY2WnJRR2ZRYXBTS1VsMC1vU1VxMmQ?oc=5",
+        "date": "31.12.2026"
+      },
+      {
         "sector": "SuperHaber",
         "title": "Yapay zeka yeşil ekonominin kurtarıcısı mı, iklim krizinin yeni maliyeti mi? - SuperHaber",
         "problem": "Yapay zeka yeşil ekonominin kurtarıcısı mı, iklim krizinin yeni maliyeti mi?",
@@ -5195,6 +5220,22 @@
       }
     ],
     "globalLayers": [
+      {
+        "title": "Client Alert: China Made Meta Give Back a $2 Billion Artificial Intelligence Acquisition: What It Means for Your Next Cross-Border Deal - JD Supra",
+        "summary": "Client Alert: China Made Meta Give Back a $2 Billion Artificial Intelligence Acquisition: What It Means for Your Next Cross-Border Deal &nbsp;&nbsp; JD Supra",
+        "tag": "Küresel M&A & Finans • 31.12.2026",
+        "source": "JD Supra",
+        "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdXlYZERpSV9BNTNuczZEeTBQVm1neTMyTTh2ZEdrZ0t6dmVHTFl6VmNCNUtKR2g2RmFvU2V3OVNadU9QajlOWm9UYkNPN212TFV3WEQ2dlh1cVQ4T1B3QUJhTlhfS2VBQXZBOGtUeUtlWnN3bThHTTVyNTlJOVdLcS1Zd2dkV1Bu?oc=5",
+        "date": "31.12.2026"
+      },
+      {
+        "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+        "summary": "Açık kaynak taramasıyla otomatik eklendi.",
+        "tag": "Hugging Face Açık Kaynak • 31.12.2026",
+        "source": "Hugging Face Açık Kaynak",
+        "link": "https://huggingface.co/blog/agentic-resource-discovery",
+        "date": "31.12.2026"
+      },
       {
         "title": "Salesforce outlines plans for agentic AI safety, testing - TechTarget",
         "summary": "Salesforce outlines plans for agentic AI safety, testing &nbsp;&nbsp; TechTarget",
@@ -7121,7 +7162,7 @@
       "title": "Inst-Inpaint: Instructing to Remove Objects with Diffusion Models",
       "citations": 88,
       "authors": "Ahmet Burak Yildirim, Vedat Baday, Erkut Erdem",
-      "institutions": "Hacettepe University, Bilkent University, Koç University",
+      "institutions": "Koç University, Bilkent University, Hacettepe University",
       "link": "https://openalex.org/W4362707108"
     }
   ]
