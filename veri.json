@@ -1,5 +1,5 @@
 {
-  "sonGuncelleme": "31.12.2026 22:45",
+  "sonGuncelleme": "01.01.2027 03:20",
   "yeniEklenenler": {
     "reports": [
       {
@@ -2838,6 +2838,14 @@
       }
     ],
     "publicPolicies": [
+      {
+        "title": "Selçuk Özdağ'dan yapay zeka ile üretilen sahte içeriklerin tespiti için kanun teklifi - Anka Haber",
+        "summary": "Selçuk Özdağ'dan yapay zeka ile üretilen sahte içeriklerin tespiti için kanun teklifi &nbsp;&nbsp; Anka Haber",
+        "tag": "Kamu & Hukuk • 01.01.2027",
+        "source": "Anka Haber",
+        "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNV1JnYTFrLXNab2VwLTExQ3N3Z0NFdUYyUl9hUUYzZncwN0pJd0JuTXFiNmo1cFlXbUhESkNKUTZoQ3pDTFFCRExaX1hPOWhBQkZPMFZCZWtnQ096a0hXOEQtZThtNENqVWlhYTduYXdXN1NCMG9oRURraGc4OWVxN2ZnQ3hJcmhKMmtmTi1xbkpGbW1kTnFxdE50WUJTaGxaWGtacjZWemNhS1NjbHJkb25rdTBYYWN3N0NNZnV0WQ?oc=5",
+        "date": "01.01.2027"
+      },
       {
         "title": "Kapalı parkurda test edilen yapay zeka modelleri özel eğitim almadan araç kullandı - Son Dakika",
         "summary": "Kapalı parkurda test edilen yapay zeka modelleri özel eğitim almadan araç kullandı &nbsp;&nbsp; Son Dakika",
@@ -7162,7 +7170,7 @@
       "title": "Inst-Inpaint: Instructing to Remove Objects with Diffusion Models",
       "citations": 88,
       "authors": "Ahmet Burak Yildirim, Vedat Baday, Erkut Erdem",
-      "institutions": "Koç University, Bilkent University, Hacettepe University",
+      "institutions": "Koç University, Hacettepe University, Bilkent University",
       "link": "https://openalex.org/W4362707108"
     }
   ]
